@@ -8,8 +8,10 @@ export const setLenis = (l: Lenis | null) => {
   lenis = l;
 };
 
-// Height reserved for the fixed nav. Every programmatic scroll lands below it.
-export const NAV_OFFSET = 88;
+// Height reserved for the fixed nav. Every programmatic scroll lands below it. The System's
+// status bar is slim; the Story's floating nav needs more room. Keep in step with the
+// sections' scroll-margin-top in globals.css.
+export const navOffset = () => (document.documentElement.dataset.role === 'plain' ? 88 : 56);
 
 // Where an element sits in the page, ignoring CSS transforms. Scroll-driven effects move
 // sections around with transforms, so getBoundingClientRect() would give a stale target.
@@ -30,9 +32,9 @@ type Align = 'start' | 'fit';
 // taller than that, fall back to 'start'. Used for things the visitor just opened.
 function targetFor(el: HTMLElement, align: Align) {
   const top = layoutTop(el);
-  const room = window.innerHeight - NAV_OFFSET;
-  if (align === 'fit' && el.offsetHeight < room) return Math.max(0, top - NAV_OFFSET - (room - el.offsetHeight) / 2);
-  return Math.max(0, top - NAV_OFFSET);
+  const room = window.innerHeight - navOffset();
+  if (align === 'fit' && el.offsetHeight < room) return Math.max(0, top - navOffset() - (room - el.offsetHeight) / 2);
+  return Math.max(0, top - navOffset());
 }
 
 const ease = (t: number) => 1 - Math.pow(1 - t, 4);
@@ -94,7 +96,7 @@ const visibleAnchors = () =>
 export type Place = { ids: string[]; progress: number; own: number } | null;
 
 export function capturePlace(): Place {
-  const line = window.scrollY + NAV_OFFSET + 1;
+  const line = window.scrollY + navOffset() + 1;
   const all = visibleAnchors();
   let i = -1;
   all.forEach((el, k) => {
@@ -116,7 +118,10 @@ export function restorePlace(place: Place) {
   // Same section: same relative depth. A fallback section: its end, i.e. just before
   // where the missing section used to be.
   const progress = idx < place.own ? place.progress : 1;
-  const to = Math.max(0, layoutTop(el) + el.offsetHeight * progress - NAV_OFFSET - 1);
+  const to = Math.max(0, layoutTop(el) + el.offsetHeight * progress - navOffset() - 1);
+  // The page just changed height (the other mode's tree is showing). Lenis caches the scroll
+  // limit, so re-measure first or the jump gets clamped to the old page's length.
+  lenis?.resize();
   if (lenis) lenis.scrollTo(to, { immediate: true, force: true });
   else window.scrollTo({ top: to, behavior: 'auto' });
   return true;

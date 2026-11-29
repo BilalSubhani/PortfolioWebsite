@@ -14,10 +14,10 @@
   --color-line: var(--line);
   --color-ok: var(--ok);
   --color-err: var(--err);
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --breakpoint-xs: 26rem;
   --breakpoint-3xl: 112rem;
 }
@@ -83,7 +83,7 @@
     border-radius: 6px;
   }
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 3.5rem; /* System status bar; the Story overrides below */
   }
   h1,
   h2,
@@ -158,81 +158,6 @@ html:not([data-role='plain']) .lens-plain {
   display: none !important;
 }
 
-/* Developer view: a faint blueprint grid behind every section */
-html[data-role='dev'] [data-merge-stack] > section:not(#home) {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-/* Plain view: no terminal section (the floating launcher stays for the curious) */
-html[data-role='plain'] #terminal {
-  display: none;
-}
-
-/* Scroll-driven border beam (21st.dev-style). GlowController animates --glow-angle and --glow. */
-@property --glow-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-[data-glow] {
-  position: relative;
-  --glow: 0;
-}
-[data-glow]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  background: conic-gradient(
-    from var(--glow-angle),
-    transparent 0deg,
-    var(--accent) 50deg,
-    color-mix(in oklab, var(--accent) 40%, var(--fg)) 70deg,
-    transparent 120deg,
-    transparent 220deg,
-    color-mix(in oklab, var(--accent) 60%, transparent) 270deg,
-    transparent 320deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  opacity: calc(var(--glow) * 0.85);
-  transition: opacity 0.3s ease;
-}
-[data-glow]:hover::before {
-  opacity: 1;
-}
-
-/* Section "sheets" on the homepage (animated by MergeController) */
-[data-merge-stack] > section {
-  position: relative;
-  background-color: var(--bg);
-}
-[data-merge-stack] > section + section {
-  border-top: 1px solid var(--line);
-  border-top-left-radius: clamp(1.5rem, 4vw, 3rem);
-  border-top-right-radius: clamp(1.5rem, 4vw, 3rem);
-  box-shadow: 0 -30px 60px -30px var(--sheet-shadow);
-  margin-top: -1px;
-}
-[data-merge-shade] {
-  position: absolute;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  background: var(--bg);
-  opacity: 0;
-  border-radius: inherit;
-}
 
 /* GSAP reveal targets start hidden only when JS is running and motion is allowed */
 html.js:not(.reduce-motion) [data-reveal] {
@@ -378,4 +303,38 @@ html[data-role='plain'] ::selection {
   .story-in {
     animation: none;
   }
+}
+html[data-role='plain'] section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ---------- The System: a tool, not a brochure ---------- */
+/* Square corners: rounded cards are the brochure look. */
+.mode-dev :is(.card, .rounded-2xl, .rounded-xl, .rounded-lg) {
+  border-radius: 3px;
+}
+/* Blueprint grid behind the whole System */
+.mode-dev {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+.sys-led {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--ok) 60%, transparent);
+  animation: sys-pulse 2.4s ease-out infinite;
+}
+@keyframes sys-pulse {
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+html.reduce-motion .sys-led {
+  animation: none;
 }

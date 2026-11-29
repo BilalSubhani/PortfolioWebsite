@@ -47,7 +47,7 @@ interface Command {
   run: (args: string[], ctx: { history: string[] }) => Result;
 }
 
-const sectionIds = [...navItems.map((n) => n.id), 'terminal', 'reasons', 'side-quests', 'faq', 'home'];
+const sectionIds = [...navItems.map((n) => n.id), 'reasons', 'side-quests', 'faq', 'home'];
 
 const commands: Command[] = [
   {

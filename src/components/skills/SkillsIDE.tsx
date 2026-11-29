@@ -7,11 +7,7 @@ import { projects } from '@/content/projects';
 import { evidenceFor, type Skill, skillFiles, usageRefs, type UsageKey } from '@/content/skills';
 import { cn } from '@/lib/cn';
 import { unlock } from '@/lib/achievements';
-import { useRole } from '@/lib/role';
-import { switchRole } from '../layout/RolePicker';
 import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap';
-
-type Mode = 'dev' | 'plain';
 
 const EVIDENCE_STYLE = {
   'Used in production': 'border-ok/40 text-ok bg-ok/10',
@@ -24,12 +20,7 @@ const hrefFor = (k: UsageKey) => (projects.some((p) => p.slug === k) ? `/project
 export default function SkillsIDE() {
   const [fileIdx, setFileIdx] = useState(2); // backend.json first: what most visitors ask about
   const [skillIdx, setSkillIdx] = useState(0);
-  // Same setting as the visitor's path: flipping it here switches the whole site (and persists).
-  const role = useRole();
-  const [mode, setMode] = useState<Mode>(role);
-  useEffect(() => setMode(role), [role]);
   const root = useRef<HTMLDivElement>(null);
-  const thumb = useRef<HTMLSpanElement>(null);
   const tabsRef = useRef<HTMLUListElement>(null);
   const inspected = useRef(new Set<string>());
   const pick = (name: string, i: number) => {
@@ -51,40 +42,22 @@ export default function SkillsIDE() {
     gsap.to(row, { scrollLeft: Math.max(0, left), duration: prefersReducedMotion() ? 0 : 0.4, ease: 'power3.out' });
   }, [fileIdx]);
 
-  // The Stack Map in About can open a category here.
-  useEffect(() => {
-    const on = (e: Event) => {
-      setFileIdx((e as CustomEvent<number>).detail);
-      setSkillIdx(0);
-    };
-    window.addEventListener('skills:open', on);
-    return () => window.removeEventListener('skills:open', on);
-  }, []);
-
   // Animate code lines whenever the open file changes.
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
       gsap.fromTo('[data-code-line]', { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.35, stagger: 0.025, ease: 'power2.out' });
     },
-    { scope: root, dependencies: [fileIdx, mode], revertOnUpdate: true },
+    { scope: root, dependencies: [fileIdx], revertOnUpdate: true },
   );
 
-  // Cross-fade the details panel when the skill or mode changes.
+  // Cross-fade the details panel when the skill changes.
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
       gsap.fromTo('[data-detail]', { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.05, ease: 'power3.out' });
     },
-    { scope: root, dependencies: [fileIdx, skillIdx, mode], revertOnUpdate: true },
-  );
-
-  // Slide the Dev/Plain toggle thumb.
-  useGSAP(
-    () => {
-      gsap.to(thumb.current, { xPercent: mode === 'dev' ? 0 : 100, duration: prefersReducedMotion() ? 0 : 0.4, ease: 'power3.out' });
-    },
-    { dependencies: [mode] },
+    { scope: root, dependencies: [fileIdx, skillIdx], revertOnUpdate: true },
   );
 
   const openFile = (i: number) => {
@@ -130,35 +103,11 @@ export default function SkillsIDE() {
   ];
 
   return (
-    <div ref={root} data-skills-ide data-glow className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/20" data-reveal="scale">
-      {/* Window chrome */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-2/60 px-4 py-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex shrink-0 gap-1.5" aria-hidden="true">
-            <span className="h-3 w-3 rounded-full bg-[#d98b7a]" />
-            <span className="h-3 w-3 rounded-full bg-[#d6b46a]" />
-            <span className="h-3 w-3 rounded-full bg-[#9cb380]" />
-          </div>
-          <p className="truncate font-mono text-xs text-muted">{mode === 'dev' ? `skills / ${file.file}` : `Skills — ${file.title}, in plain English`}</p>
-        </div>
-        <div role="radiogroup" aria-label="Description style" className="relative grid grid-cols-2 rounded-full border border-line p-1 text-xs">
-          <span ref={thumb} aria-hidden="true" className="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-accent" />
-          {(['dev', 'plain'] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              role="radio"
-              aria-checked={mode === m}
-              onClick={() => {
-                setMode(m);
-                switchRole(m);
-              }}
-              className={cn('relative z-10 rounded-full px-3 py-1.5 font-medium transition-colors', mode === m ? 'text-accent-fg' : 'text-muted hover:text-fg')}
-            >
-              {m === 'dev' ? 'Developer' : 'Plain English'}
-            </button>
-          ))}
-        </div>
+    <div ref={root} data-skills-ide className="overflow-hidden border border-line bg-surface">
+      {/* Path bar */}
+      <div className="flex items-center justify-between gap-3 border-b border-line bg-surface-2/60 px-4 py-2.5 font-mono text-xs text-muted">
+        <p className="truncate">~/portfolio/stack/{file.file}</p>
+        <p className="hidden shrink-0 sm:block">{file.skills.length} entries · click a name</p>
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[200px_minmax(0,1fr)_280px] xl:grid-cols-[220px_minmax(0,1fr)_300px]">
@@ -188,53 +137,26 @@ export default function SkillsIDE() {
                   )}
                 >
                   <LuFileJson className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{mode === 'dev' ? f.file : f.title}</span>
+                  <span className="truncate">{f.file}</span>
                 </button>
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Code (developer) or readable list (plain English) */}
-        {mode === 'dev' ? (
-          <div className="min-w-0 overflow-x-hidden border-line py-4 font-mono text-[12px] leading-[1.9] sm:text-[13px] lg:border-r">
-            <ol>
-              {lines.map((l, i) => (
-                <li key={`${fileIdx}-${i}`} data-code-line className="flex pr-4">
-                  <span aria-hidden="true" className="w-10 shrink-0 pr-4 text-right text-muted/50 select-none sm:w-12">
-                    {i + 1}
-                  </span>
-                  <span className="min-w-0 whitespace-pre-wrap text-muted [overflow-wrap:anywhere]">{l}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ) : (
-          <ul className="min-w-0 divide-y divide-line border-line lg:border-r">
-            {file.skills.map((sk, i) => (
-              <li key={`${fileIdx}-${sk.name}`} data-code-line>
-                <button
-                  type="button"
-                  onClick={() => pick(sk.name, i)}
-                  aria-pressed={i === skillIdx}
-                  className={cn(
-                    'flex w-full items-start gap-3 px-5 py-3 text-left transition-colors',
-                    i === skillIdx ? 'bg-accent-soft' : 'hover:bg-surface-2',
-                  )}
-                >
-                  <span className={cn('mt-1.5 h-2 w-2 shrink-0 rounded-full', i === skillIdx ? 'bg-accent' : 'bg-line')} />
-                  <span className="min-w-0 flex-1">
-                    <span className={cn('block text-sm font-semibold', i === skillIdx && 'text-accent')}>{sk.name}</span>
-                    <span className="block text-sm leading-snug text-muted">{sk.plain}</span>
-                  </span>
-                  <span className={cn('hidden shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] sm:inline-flex', EVIDENCE_STYLE[evidenceFor(sk)])}>
-                    {evidenceFor(sk)}
-                  </span>
-                </button>
+      {/* The category as JSON: click a name to inspect it */}
+        <div className="min-w-0 overflow-x-hidden border-line py-4 font-mono text-[12px] leading-[1.9] sm:text-[13px] lg:border-r">
+          <ol>
+            {lines.map((l, i) => (
+              <li key={`${fileIdx}-${i}`} data-code-line className="flex pr-4">
+                <span aria-hidden="true" className="w-10 shrink-0 pr-4 text-right text-muted/50 select-none sm:w-12">
+                  {i + 1}
+                </span>
+                <span className="min-w-0 whitespace-pre-wrap text-muted [overflow-wrap:anywhere]">{l}</span>
               </li>
             ))}
-          </ul>
-        )}
+          </ol>
+        </div>
 
         {/* Details */}
         <aside aria-live="polite" className="border-line p-5 max-lg:border-t sm:p-6">
@@ -248,11 +170,11 @@ export default function SkillsIDE() {
             {evidence}
           </span>
           <p data-detail className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-            {mode === 'dev' ? skill.dev : skill.plain}
+            {skill.dev}
           </p>
           {skill.usedIn.length > 0 && (
             <div data-detail className="mt-6">
-              <p className="font-mono text-[11px] tracking-[0.16em] text-muted uppercase">{mode === 'dev' ? 'Used in' : 'Where I’ve used it'}</p>
+              <p className="font-mono text-[11px] tracking-[0.16em] text-muted uppercase">Used in</p>
               <ul className="mt-3 space-y-2">
                 {skill.usedIn.map((k) => (
                   <li key={k}>

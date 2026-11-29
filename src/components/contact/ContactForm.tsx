@@ -89,7 +89,7 @@ export default function ContactForm({ idPrefix = '' }: { idPrefix?: string }) {
 
   return (
     <div ref={root}>
-      <div data-form-card data-glow className="card p-5 sm:p-8">
+      <div data-form-card className="card p-5 sm:p-8">
         {status === 'sent' ? (
           <div className="py-10 text-center" role="status">
             <span data-success-icon className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-accent text-accent-fg">

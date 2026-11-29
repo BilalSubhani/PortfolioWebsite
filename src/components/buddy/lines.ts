@@ -3,10 +3,11 @@
 // What it says depends on where it's standing (keyed by section id).
 export const bySection: Record<string, string[]> = {
   home: [
-    'I helped with that headline. I pressed Enter.',
+    'I helped write that README. I pressed Enter.',
     '250 calls at once. I can’t even handle one phone call.',
-    'Building software. Solving problems. Making things work. Also making snacks disappear.',
-    'Poke the headline. It hates that.',
+    'That table says 320×. I can’t even do 1× before coffee.',
+    'Poke the name. The letters hate that.',
+    'Type “help” in the terminal. I wrote half of it. The bad half.',
     'Scroll down. The good stuff is below the fold. Like me, eventually.',
   ],
   about: [
@@ -14,7 +15,7 @@ export const bySection: Record<string, string[]> = {
     'IELTS 8.0. My English is also 8.0. Out of a hundred.',
     'He trained 10+ juniors. I’m still waiting for my onboarding.',
     'FAST NUCES. I also went somewhere fast. The snack aisle.',
-    'This stack map has more beams than my house.',
+    'whoami? I’m the guy in the hat. Next question.',
   ],
   reasons: [
     '320× more throughput. I can’t even do 1× on a Monday.',
@@ -115,20 +116,21 @@ export const bySection: Record<string, string[]> = {
 // Helpful tips, one every 10 s while the visitor lingers in a section without touching the mouse.
 export const tips: Record<string, string[]> = {
   home: [
-    'Tip: hover the headline and watch the letters run away.',
+    'Tip: hover the name and watch the letters run away.',
     'Tip: press Ctrl+K (⌘K on a Mac) anywhere to open the terminal.',
-    'Tip: switch between developer and plain-English mode from the menu bar.',
+    'Tip: press 1 to 6 to jump between sections.',
+    'Tip: prefer a story? Hit [story] in the top bar.',
   ],
-  about: ['Tip: hover a stack tile to light up its beam.', 'Tip: click a stack tile to open it in the skills explorer.'],
-  reasons: ['Tip: every big number here comes straight from the resume.', 'Tip: “Start a conversation” jumps straight to the contact form.'],
+  about: ['Tip: the full stack, with receipts, is in stack.json. Press 3.', 'Tip: ask the terminal “where has he used Go?”.'],
+  reasons: ['Tip: every big number here comes straight from the resume.', 'Tip: “open a new issue” jumps straight to the contact form.'],
   lab: [
     'Tip: drag the slider up, then hit “Send a burst”.',
     'Tip: switch to the second option and burst again. Watch nothing drop.',
     'Tip: the round arrow button resets the counters.',
   ],
-  skills: ['Tip: click any skill to see where it was actually used.', 'Tip: the Developer / Plain English switch changes the whole site’s tone.'],
+  skills: ['Tip: click any skill to see where it was actually used.', 'Tip: the green labels mean it’s been used in production.'],
   work: ['Tip: click a card for the full case study.', 'Tip: the npm button takes you straight to the package.'],
-  experience: ['Tip: the full history is behind the resume button.', 'Tip: Side Quests are the years before full-time engineering.'],
+  experience: ['Tip: the full history is behind the resume button.', 'Tip: the side quests are the years before full-time engineering.'],
   terminal: ['Tip: press Tab to autofill a command.', 'Tip: ask it a question in plain English.', 'Tip: the up arrow brings back your last command.'],
   faq: ['Tip: click a question to open its answer.'],
   contact: ['Tip: pick what it’s about first, and the form adapts.', 'Tip: prefer email? It’s right there with the other links.'],
@@ -180,7 +182,7 @@ export const chatter = [
   'Psst. Press Ctrl+K. Or don’t. I’m a builder, not a cop.',
   'Try typing sudo in the terminal. I dare you.',
   'Go break the server in the Load Lab. I’ll fix it.',
-  'That headline is allergic to your mouse. Go poke it.',
+  'That name up top is allergic to your mouse. Go poke it.',
   'The terminal knows a hot drink command.',
   'Too much jargon? Switch your path from the menu bar.',
   'The trophy button counts what you’ve found so far.',

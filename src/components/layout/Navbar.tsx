@@ -163,7 +163,8 @@ export default function Navbar() {
       <a href="#main" className="sr-only z-[80] rounded-md bg-accent px-4 py-2 text-accent-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Skip to content
       </a>
-      <header ref={header} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+      {/* The Story's nav; the System has its own status bar (SystemBar). */}
+      <header ref={header} className="story-only fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
         <div
           ref={progress}
           aria-hidden="true"
@@ -236,7 +237,7 @@ export default function Navbar() {
       <div
         ref={menu}
         id="mobile-menu"
-        className="fixed inset-0 z-40 hidden flex-col justify-between bg-surface px-6 pt-28 pb-10 lg:hidden"
+        className="story-only fixed inset-0 z-40 hidden flex-col justify-between bg-surface px-6 pt-28 pb-10 lg:hidden"
         aria-hidden={!menuOpen}
         {...(!menuOpen && { inert: true })}
       >

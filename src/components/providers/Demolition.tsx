@@ -20,7 +20,7 @@ function collectPieces(main: HTMLElement) {
     cs.boxShadow !== 'none';
   const visit = (el: Element, wrapper: boolean) => {
     if (!(el instanceof HTMLElement || el instanceof SVGSVGElement)) return;
-    if (el.closest('dialog') || (el as HTMLElement).dataset?.mergeShade !== undefined) return;
+    if (el.closest('dialog')) return;
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') return;
     if (cs.display === 'contents') return void Array.from(el.children).forEach((c) => visit(c, false));

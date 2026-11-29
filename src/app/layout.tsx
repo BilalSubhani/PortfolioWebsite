@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Newsreader, Space_Grotesk } from 'next/font/google';
+import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google';
 import Buddy from '@/components/buddy/Buddy';
 import FloatingActions from '@/components/layout/FloatingActions';
 import Footer from '@/components/layout/Footer';
@@ -8,18 +8,18 @@ import RolePicker from '@/components/layout/RolePicker';
 import Cursor from '@/components/providers/Cursor';
 import Demolition from '@/components/providers/Demolition';
 import DevtoolsWatch from '@/components/providers/DevtoolsWatch';
-import GlowController from '@/components/providers/GlowController';
 import RevealController from '@/components/providers/RevealController';
 import SmoothScroll from '@/components/providers/SmoothScroll';
+import SystemBar from '@/components/system/SystemBar';
 import { TerminalProvider } from '@/components/terminal/TerminalContext';
 import TerminalDialog from '@/components/terminal/TerminalDialog';
 import { profile, SITE_URL } from '@/content/profile';
 import './globals.css';
 
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk', display: 'swap' });
-const sans = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+// The System speaks IBM Plex (sans for reading, mono for structure); the Story, Newsreader.
+const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-sans', display: 'swap' });
 const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-newsreader', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap' });
 
 const title = `${profile.name} — Full-Stack Software Engineer & Team Lead`;
 const description =
@@ -78,7 +78,7 @@ const boot = `(function(){try{var d=document.documentElement,t=localStorage.getI
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" data-role="dev" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="en" data-theme="dark" data-role="dev" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <link rel="ard" href="/.well-known/ard.json" type="application/json" />
@@ -87,11 +87,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TerminalProvider>
           <SmoothScroll />
           <RevealController />
-          <GlowController />
           <Cursor />
           <DevtoolsWatch />
           <Demolition />
           <Navbar />
+          <SystemBar />
           <main id="main">{children}</main>
           <Footer />
           <FloatingActions />

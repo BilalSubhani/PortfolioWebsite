@@ -361,7 +361,7 @@ export default function LoadLab() {
       : { text: 'Healthy', cls: 'text-ok border-ok/40 bg-ok/10' };
 
   return (
-    <div ref={root} data-glow className="card overflow-hidden" data-reveal="scale">
+    <div ref={root} className="card overflow-hidden">
       {/* Controls */}
       <div className="flex flex-col gap-4 border-b border-line p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
         <div role="radiogroup" aria-label="Architecture" className="relative grid w-full grid-cols-2 rounded-full border border-line p-1 text-xs sm:w-auto sm:text-sm">

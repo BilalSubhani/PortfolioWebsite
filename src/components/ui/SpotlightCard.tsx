@@ -52,7 +52,7 @@ export default function SpotlightCard({ children, className, tilt = true, ...res
   );
 
   return (
-    <div ref={ref} data-glow className={cn('card relative overflow-hidden', className)} {...rest}>
+    <div ref={ref} className={cn('card relative overflow-hidden', className)} {...rest}>
       <div
         ref={glow}
         aria-hidden="true"
