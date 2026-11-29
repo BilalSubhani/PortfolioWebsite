@@ -37,9 +37,10 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
     [setOpen],
   );
 
-  // Ctrl/⌘+K or the backtick key opens the terminal from anywhere.
+  // Ctrl/⌘+K or the backtick key opens the terminal from anywhere in the System (the Story has none).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.documentElement.dataset.role === 'plain') return;
       const target = e.target as HTMLElement;
       const typing = target.closest('input, textarea, select, [contenteditable="true"]');
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {

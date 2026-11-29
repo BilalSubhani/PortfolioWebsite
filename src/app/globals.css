@@ -319,3 +319,63 @@ html.reduce-motion .pick-caret {
 html:has(dialog.picker-dialog[open]) {
   overflow: hidden;
 }
+
+/* ---------- Two sites, one page: each mode renders its own tree ---------- */
+html[data-role='plain'] .mode-dev,
+html[data-role='plain'] .dev-only,
+html:not([data-role='plain']) .mode-story,
+html:not([data-role='plain']) .story-only {
+  display: none !important;
+}
+
+/* ---------- The Story's palette: paper by day, ink by night ---------- */
+html[data-role='plain'] {
+  --bg: #14120f;
+  --surface: #1d1a16;
+  --surface-2: #25211c;
+  --fg: #ece3d3;
+  --muted: #a79a87;
+  --accent: #cf9466;
+  --accent-fg: #14120f;
+  --accent-soft: rgb(207 148 102 / 0.14);
+  --line: rgb(236 227 211 / 0.12);
+  --grain-opacity: 0.04;
+}
+html[data-role='plain'][data-theme='light'] {
+  --bg: #efe7d8;
+  --surface: #f6f0e4;
+  --surface-2: #e5dbca;
+  --fg: #221c15;
+  --muted: #6b5f50;
+  --accent: #8f5527;
+  --accent-fg: #f6f0e4;
+  --accent-soft: rgb(143 85 39 / 0.1);
+  --line: rgb(34 28 21 / 0.14);
+  --grain-opacity: 0.05;
+}
+/* The Story speaks in one voice: serif throughout, including the shared nav and form. */
+html[data-role='plain'] body,
+html[data-role='plain'] .font-display {
+  font-family: var(--font-serif);
+}
+html[data-role='plain'] ::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Story prologue: CSS-only entrance, so the first screen never waits on JavaScript */
+.story-in {
+  animation: story-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-in {
+    animation: none;
+  }
+}

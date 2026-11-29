@@ -5,10 +5,11 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { LuCodeXml, LuMenu, LuMoon, LuScroll, LuSun, LuTerminal, LuX } from 'react-icons/lu';
 import { navItems, profile } from '@/content/profile';
+import { storyNav } from '@/content/story';
 import { cn } from '@/lib/cn';
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { openRolePicker, ROLES, useRole } from '@/lib/role';
-import { scrollToId } from '@/lib/scroll';
+import { findAnchor, scrollToId } from '@/lib/scroll';
 import { setTheme, useTheme } from '@/lib/theme';
 import { useTerminal } from '../terminal/TerminalContext';
 import ThemeToggle from './ThemeToggle';
@@ -22,6 +23,8 @@ export default function Navbar() {
   const [active, setActive] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMac, setIsMac] = useState(false);
+  // Each mode has its own table of contents: sections for the System, chapters for the Story.
+  const items = role === 'plain' ? storyNav : navItems;
 
   const header = useRef<HTMLElement>(null);
   const progress = useRef<HTMLDivElement>(null);
@@ -66,9 +69,9 @@ export default function Navbar() {
       if (isHome) {
         // Active section from layout positions (offsetTop ignores the merge transforms,
         // which would otherwise stretch a section's range while it's being covered).
-        const sections = navItems
-          .map(({ id }) => document.getElementById(id))
-          .filter((el): el is HTMLElement => !!el);
+        const sections = items
+          .map(({ id }) => [id, findAnchor(id)] as const)
+          .filter((s): s is readonly [string, HTMLElement] => !!s[1]);
         const pageTop = (el: HTMLElement) => {
           let y = 0;
           for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
@@ -78,7 +81,7 @@ export default function Navbar() {
         const update = () => {
           const line = window.scrollY + window.innerHeight * 0.45;
           let current: string | null = null;
-          for (const s of sections) if (pageTop(s) <= line) current = s.id;
+          for (const [id, el] of sections) if (pageTop(el) <= line) current = id;
           if (current !== last) {
             last = current;
             setActive(current);
@@ -89,7 +92,7 @@ export default function Navbar() {
       }
       return () => window.removeEventListener('pointermove', reveal);
     },
-    { dependencies: [isHome] },
+    { dependencies: [isHome, role], revertOnUpdate: true },
   );
 
   // Slide the indicator pill under the active link. Measured against the whole row: each
@@ -177,7 +180,7 @@ export default function Navbar() {
 
           <ul ref={linksRef} className="relative hidden items-center lg:flex">
             <span ref={pill} aria-hidden="true" className="absolute top-0 left-0 h-full rounded-full bg-accent-soft opacity-0" />
-            {navItems.map((item) => (
+            {items.map((item) => (
               <li key={item.id} className="relative">
                 <Link
                   href={`/#${item.id}`}
@@ -209,7 +212,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="flex h-10 items-center gap-2 rounded-full border border-line px-3 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+              className="dev-only flex h-10 items-center gap-2 rounded-full border border-line px-3 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
               aria-label="Open terminal"
             >
               <LuTerminal className="h-4 w-4" />
@@ -238,7 +241,7 @@ export default function Navbar() {
         {...(!menuOpen && { inert: true })}
       >
         <ul className="space-y-2">
-          {navItems.map((item, i) => (
+          {items.map((item, i) => (
             <li key={item.id} data-menu-item>
               <Link
                 href={`/#${item.id}`}

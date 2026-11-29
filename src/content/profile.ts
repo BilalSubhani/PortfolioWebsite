@@ -30,6 +30,10 @@ export const profile = {
     detail: 'Specialisation in Computer Engineering',
   },
   english: 'IELTS overall band 8.0 (2024)',
+  // Portrait for the Story mode. Drop the file in /public and fill this in, e.g.
+  // { src: '/bilal.jpg', alt: 'Bilal Subhani in Lahore', width: 1200, height: 1500 }.
+  // Until then the Story shows a monogram in its place.
+  photo: null as { src: string; alt: string; width: number; height: number } | null,
 };
 
 export const stats = [

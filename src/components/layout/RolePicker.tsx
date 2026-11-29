@@ -5,6 +5,7 @@ import { LuArrowRight, LuX } from 'react-icons/lu';
 import { profile } from '@/content/profile';
 import { gsap, prefersReducedMotion, ScrollTrigger } from '@/lib/gsap';
 import { hasChosenRole, type Role, ROLES, setRole, useRole } from '@/lib/role';
+import { setTheme } from '@/lib/theme';
 import { capturePlace, restorePlace } from '@/lib/scroll';
 
 // Switches mode and keeps the visitor's place: the two modes lay sections out differently,
@@ -114,6 +115,14 @@ export default function RolePicker() {
       setOpen(false);
       return;
     }
+    // The Story is set on paper. Only a first pick decides that: a saved theme is respected.
+    let themed = false;
+    try {
+      themed = !!localStorage.getItem('theme');
+    } catch {
+      /* ignore */
+    }
+    if (role === 'plain' && !themed) setTheme('light');
     const q = gsap.utils.selector(el);
     const other = role === 'dev' ? 'plain' : 'dev';
     gsap

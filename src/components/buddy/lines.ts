@@ -63,6 +63,53 @@ export const bySection: Record<string, string[]> = {
     'Pick Freelance and a budget field appears. Magic. (It’s GSAP.)',
     'Hiring? Asking for a friend. The friend is me. I want a coworker.',
   ],
+  // ---------- The Story's chapters ----------
+  'story-prologue': [
+    'Story time. I brought snacks.',
+    'Six chapters. I’m in all of them. Spiritually.',
+    'That frame is waiting for a photo. I offered. He said no.',
+    'Scroll down. It gets good around chapter three.',
+  ],
+  'story-beginnings': [
+    'Electrical engineering: where you learn which wire not to touch.',
+    'From circuits to code. Same sparks, fewer burns.',
+    '10,000 YouTube subscribers. I have three. One is my mum.',
+  ],
+  'story-switch': [
+    '2,000 restaurants in six months. I’ve eaten at four.',
+    'Intern to junior developer. I’m still an intern. Of vibes.',
+    'Shopify stores. I bought a hard hat from one.',
+  ],
+  'story-crash': [
+    'Fifty a second and it fell over. I’d fall over too.',
+    'A queue: the most British solution to a computer problem.',
+    'Twenty seconds to open a report. I’ve had shorter naps.',
+    'Keep scrolling. Watch the number. I’ll wait.',
+  ],
+  'story-voice': [
+    'A computer that answers the phone. Finally, someone who will.',
+    '250 calls at once. I can’t even take one.',
+    'Cheaper AI voice. Mine is free. You’re hearing it now. Sort of.',
+  ],
+  'story-team': [
+    'Six developers. Seven if you count me. Nobody counts me.',
+    'Fifty interviews. I failed the vibe check at hello.',
+    'He trained ten juniors. I’m still on the welcome slide.',
+  ],
+  'story-tools': [
+    'Free tools for developers. I’d have charged.',
+    'A swear filter in five languages. I know six.',
+    'Click one. The case studies have more words. Fancy ones.',
+  ],
+  'story-next': [
+    'The end? I demand a sequel.',
+    'Remote work. I also work remotely. From the top of this heading.',
+    'This is where you write to him. Go on. I’ll hold the door.',
+  ],
+  'story-contact': [
+    'Say hello. He says it back. Usually faster than me.',
+    'The form doesn’t bite. I checked.',
+  ],
 };
 
 // Helpful tips, one every 10 s while the visitor lingers in a section without touching the mouse.
@@ -85,6 +132,10 @@ export const tips: Record<string, string[]> = {
   terminal: ['Tip: press Tab to autofill a command.', 'Tip: ask it a question in plain English.', 'Tip: the up arrow brings back your last command.'],
   faq: ['Tip: click a question to open its answer.'],
   contact: ['Tip: pick what it’s about first, and the form adapts.', 'Tip: prefer email? It’s right there with the other links.'],
+  'story-prologue': ['Tip: the chapters are in the menu bar, if you want to skip ahead.', 'Tip: the System side has a terminal and a load lab. Switch from the menu bar.'],
+  'story-crash': ['Tip: scroll slowly through the big number and watch it climb.', 'Tip: “Take me to the lab” lets you crash the server yourself.'],
+  'story-tools': ['Tip: each tool has a short case study behind “Read more”.'],
+  'story-contact': ['Tip: pick what it’s about first, and the form adapts.'],
 };
 
 // Reactions to what the visitor does.

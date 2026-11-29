@@ -11,9 +11,12 @@ import Work from '@/components/sections/Work';
 import JsonLd from '@/components/ui/JsonLd';
 import SectionHeading from '@/components/ui/SectionHeading';
 import MergeController from '@/components/providers/MergeController';
+import Story from '@/components/story/Story';
 import { homeJsonLd } from '@/lib/seo';
 
 // Statically generated at build time (SSG); interactive parts hydrate on the client.
+// Both modes are in the HTML (crawlers read both); CSS keyed on
+// html[data-role] shows one, set before first paint by the boot script.
 export const dynamic = 'force-static';
 
 export default function HomePage() {
@@ -21,7 +24,8 @@ export default function HomePage() {
     <>
       <JsonLd data={homeJsonLd()} />
       <MergeController />
-      <div data-merge-stack>
+      {/* The System: shown unless the visitor picked the Story (html[data-role=plain]). */}
+      <div className="mode-dev" data-merge-stack>
       <Hero />
       <About />
       <Reasons />
@@ -38,6 +42,7 @@ export default function HomePage() {
       </section>
       <Contact />
       </div>
+      <Story />
     </>
   );
 }

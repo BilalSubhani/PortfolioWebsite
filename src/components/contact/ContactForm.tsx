@@ -11,7 +11,8 @@ type Values = Record<Field, string>;
 const EMPTY: Values = { name: '', email: '', purpose: '', company: '', budget: '', message: '' };
 
 // Submits to Netlify Forms via the static form definition in /public/__forms.html.
-export default function ContactForm() {
+// idPrefix keeps element ids unique when the form appears twice (one per site mode).
+export default function ContactForm({ idPrefix = '' }: { idPrefix?: string }) {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -62,7 +63,7 @@ export default function ContactForm() {
       for (const issue of parsed.error.issues) errs[issue.path[0] as Field] ??= issue.message;
       setErrors(errs);
       shake();
-      document.getElementById(`f-${Object.keys(errs)[0]}`)?.focus();
+      document.getElementById(`f-${idPrefix}${Object.keys(errs)[0]}`)?.focus();
       return;
     }
 
@@ -114,11 +115,11 @@ export default function ContactForm() {
 
             <fieldset>
               <legend className="mb-3 text-sm font-medium">What’s this about?</legend>
-              <div className="flex flex-wrap gap-2" role="radiogroup" aria-describedby={errors.purpose ? 'e-purpose' : undefined}>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-describedby={errors.purpose ? `e-${idPrefix}purpose` : undefined}>
                 {PURPOSES.map((p, i) => (
                   <label key={p} className="cursor-pointer">
                     <input
-                      id={i === 0 ? 'f-purpose' : undefined}
+                      id={i === 0 ? `f-${idPrefix}purpose` : undefined}
                       type="radio"
                       name="purpose"
                       value={p}
@@ -132,28 +133,28 @@ export default function ContactForm() {
                   </label>
                 ))}
               </div>
-              {errors.purpose && <ErrorText id="e-purpose" text={errors.purpose} />}
+              {errors.purpose && <ErrorText id={`e-${idPrefix}purpose`} text={errors.purpose} />}
             </fieldset>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <FieldWrap id="name" label="Name" error={errors.name}>
-                <input id="f-name" name="name" autoComplete="name" value={values.name} onChange={(e) => set('name', e.target.value)} className={cn(input, errors.name && 'border-err')} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'e-name' : undefined} maxLength={100} />
+              <FieldWrap id={`${idPrefix}name`} label="Name" error={errors.name}>
+                <input id={`f-${idPrefix}name`} name="name" autoComplete="name" value={values.name} onChange={(e) => set('name', e.target.value)} className={cn(input, errors.name && 'border-err')} aria-invalid={!!errors.name} aria-describedby={errors.name ? `e-${idPrefix}name` : undefined} maxLength={100} />
               </FieldWrap>
-              <FieldWrap id="email" label="Email" error={errors.email}>
-                <input id="f-email" name="email" type="email" inputMode="email" autoComplete="email" value={values.email} onChange={(e) => set('email', e.target.value)} className={cn(input, errors.email && 'border-err')} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'e-email' : undefined} maxLength={200} />
+              <FieldWrap id={`${idPrefix}email`} label="Email" error={errors.email}>
+                <input id={`f-${idPrefix}email`} name="email" type="email" inputMode="email" autoComplete="email" value={values.email} onChange={(e) => set('email', e.target.value)} className={cn(input, errors.email && 'border-err')} aria-invalid={!!errors.email} aria-describedby={errors.email ? `e-${idPrefix}email` : undefined} maxLength={200} />
               </FieldWrap>
-              <FieldWrap id="company" label="Company" optional>
-                <input id="f-company" name="company" autoComplete="organization" value={values.company} onChange={(e) => set('company', e.target.value)} className={input} maxLength={120} />
+              <FieldWrap id={`${idPrefix}company`} label="Company" optional>
+                <input id={`f-${idPrefix}company`} name="company" autoComplete="organization" value={values.company} onChange={(e) => set('company', e.target.value)} className={input} maxLength={120} />
               </FieldWrap>
               <div ref={budgetRef} className="overflow-hidden" style={{ height: 0, visibility: 'hidden' }}>
-                <FieldWrap id="budget" label="Budget" optional>
-                  <input id="f-budget" name="budget" placeholder="e.g. $2–5k" value={values.budget} onChange={(e) => set('budget', e.target.value)} className={input} maxLength={60} tabIndex={showBudget ? 0 : -1} />
+                <FieldWrap id={`${idPrefix}budget`} label="Budget" optional>
+                  <input id={`f-${idPrefix}budget`} name="budget" placeholder="e.g. $2–5k" value={values.budget} onChange={(e) => set('budget', e.target.value)} className={input} maxLength={60} tabIndex={showBudget ? 0 : -1} />
                 </FieldWrap>
               </div>
             </div>
 
-            <FieldWrap id="message" label="Message" error={errors.message}>
-              <textarea id="f-message" name="message" rows={5} value={values.message} onChange={(e) => set('message', e.target.value)} className={cn(input, 'resize-y', errors.message && 'border-err')} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'e-message' : undefined} maxLength={4000} />
+            <FieldWrap id={`${idPrefix}message`} label="Message" error={errors.message}>
+              <textarea id={`f-${idPrefix}message`} name="message" rows={5} value={values.message} onChange={(e) => set('message', e.target.value)} className={cn(input, 'resize-y', errors.message && 'border-err')} aria-invalid={!!errors.message} aria-describedby={errors.message ? `e-${idPrefix}message` : undefined} maxLength={4000} />
             </FieldWrap>
 
             {status === 'error' && (

@@ -69,7 +69,16 @@ export function scrollToId(id: string, opts?: { align?: Align; immediate?: boole
     else window.scrollTo({ top: 0, behavior: opts?.immediate ? 'auto' : 'smooth' });
     return true;
   }
-  return scrollToEl(document.getElementById(id), opts);
+  return scrollToEl(findAnchor(id), opts);
+}
+
+// The visible element for a section id. Each mode renders its own tree, so an id can be
+// the real element id (System) or listed in a Story chapter's data-anchor.
+const shown = (el: Element | null): el is HTMLElement => !!el && el instanceof HTMLElement && el.getClientRects().length > 0;
+export function findAnchor(id: string): HTMLElement | null {
+  const byId = document.getElementById(id);
+  if (shown(byId)) return byId;
+  return Array.from(document.querySelectorAll<HTMLElement>(`[data-anchor~="${CSS.escape(id)}"]`)).find(shown) ?? null;
 }
 
 // ---------- keeping your place across a mode switch ----------
@@ -78,11 +87,11 @@ export function scrollToId(id: string, opts?: { align?: Align; immediate?: boole
 // are, and restore that. Sections that only exist in one mode fall back to the nearest
 // earlier section that exists in both.
 const ANCHORS = '#main [data-anchor], #main section[id]';
-const anchorId = (el: HTMLElement) => el.dataset.anchor || el.id;
+const anchorIds = (el: HTMLElement) => [el.id, ...(el.dataset.anchor?.split(/\s+/) ?? [])].filter(Boolean);
 const visibleAnchors = () =>
   Array.from(document.querySelectorAll<HTMLElement>(ANCHORS)).filter((el) => el.getClientRects().length > 0 && el.offsetHeight > 0);
 
-export type Place = { ids: string[]; progress: number } | null;
+export type Place = { ids: string[]; progress: number; own: number } | null;
 
 export function capturePlace(): Place {
   const line = window.scrollY + NAV_OFFSET + 1;
@@ -94,19 +103,19 @@ export function capturePlace(): Place {
   if (i < 0) return null; // above the first section: stay at the top
   const el = all[i];
   const progress = Math.min(1, Math.max(0, (line - layoutTop(el)) / el.offsetHeight));
-  // The anchor itself first, then the ones before it as fallbacks.
-  return { ids: all.slice(0, i + 1).map(anchorId).reverse(), progress };
+  // The anchor itself first (all its names), then earlier ones as fallbacks.
+  return { ids: all.slice(0, i + 1).reverse().flatMap(anchorIds), progress, own: anchorIds(el).length };
 }
 
 export function restorePlace(place: Place) {
   if (!place) return scrollToId('top', { immediate: true });
-  const byId = new Map(visibleAnchors().map((el) => [anchorId(el), el]));
+  const byId = new Map(visibleAnchors().flatMap((el) => anchorIds(el).map((id) => [id, el] as const)));
   const idx = place.ids.findIndex((id) => byId.has(id));
   if (idx < 0) return scrollToId('top', { immediate: true });
   const el = byId.get(place.ids[idx])!;
   // Same section: same relative depth. A fallback section: its end, i.e. just before
   // where the missing section used to be.
-  const progress = idx === 0 ? place.progress : 1;
+  const progress = idx < place.own ? place.progress : 1;
   const to = Math.max(0, layoutTop(el) + el.offsetHeight * progress - NAV_OFFSET - 1);
   if (lenis) lenis.scrollTo(to, { immediate: true, force: true });
   else window.scrollTo({ top: to, behavior: 'auto' });
