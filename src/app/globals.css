@@ -16,6 +16,7 @@
   --color-err: var(--err);
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
   --breakpoint-xs: 26rem;
   --breakpoint-3xl: 112rem;
@@ -238,17 +239,6 @@ html.js:not(.reduce-motion) [data-reveal] {
   visibility: hidden;
 }
 
-/* Preloader is only shown when the inline head script opts in (first visit per session) */
-.preloader {
-  display: none;
-}
-html.preload .preloader {
-  display: flex;
-}
-html.preload body {
-  overflow: hidden;
-}
-
 /* Lenis */
 html.lenis,
 html.lenis body {
@@ -276,4 +266,56 @@ html.lenis body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---------- Mode picker (two halves, each in its own mode's language) ---------- */
+.pick-side {
+  transition: flex-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pick-side [data-side-content] {
+  transition: opacity 0.5s ease;
+}
+.pick-side:focus-visible {
+  outline-offset: -10px;
+}
+@media (hover: hover) and (min-width: 768px) {
+  .pick-side:hover,
+  .pick-side:focus-visible {
+    flex-grow: 1.5;
+  }
+  .picker:has(.pick-side:hover) .pick-side:not(:hover) [data-side-content] {
+    opacity: 0.45;
+  }
+}
+.pick-cta {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pick-side:hover .pick-cta,
+.pick-side:focus-visible .pick-cta {
+  transform: translateX(6px);
+}
+.pick-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: #c18b60;
+  animation: pick-blink 1.05s steps(1) infinite;
+}
+@keyframes pick-blink {
+  50% {
+    opacity: 0;
+  }
+}
+html.reduce-motion .pick-side,
+html.reduce-motion .pick-cta {
+  transition: none;
+}
+html.reduce-motion .pick-caret {
+  animation: none;
+}
+
+/* Lock the page behind the full-screen picker */
+html:has(dialog.picker-dialog[open]) {
+  overflow: hidden;
 }

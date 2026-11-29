@@ -162,11 +162,10 @@ export default function Hero() {
 
       gsap.to('[data-hero-dot]', { scale: 2.4, autoAlpha: 0, duration: 1.6, repeat: -1, ease: 'power2.out' });
 
-      // Wait for the preloader and (on a first visit) the role picker before the intro plays.
+      // On a first visit, wait for the role picker before the intro plays.
       const html = document.documentElement;
-      const ready = () => !html.classList.contains('preload') && !html.classList.contains('needs-role');
+      const ready = () => !html.classList.contains('needs-role');
       const tryPlay = () => ready() && tl.progress() === 0 && !tl.isActive() && tl.play();
-      window.addEventListener('preloader:done', tryPlay);
       window.addEventListener('role', tryPlay);
       const safety = setTimeout(() => !html.classList.contains('needs-role') && tl.play(), 4000);
       tryPlay();
@@ -174,7 +173,6 @@ export default function Hero() {
       return () => {
         cleanupRepel?.();
         clearTimeout(safety);
-        window.removeEventListener('preloader:done', tryPlay);
         window.removeEventListener('role', tryPlay);
       };
     },

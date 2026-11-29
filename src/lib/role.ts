@@ -9,14 +9,16 @@ export type Role = 'dev' | 'plain';
 
 export const ROLES = {
   dev: {
-    name: 'Merge Conflict Survivor',
-    short: 'Dev mode',
-    tagline: 'Show me the stack, the numbers and the receipts.',
+    name: 'The system',
+    short: 'System',
+    kicker: 'Merge Conflict Survivor',
+    tagline: 'The stack, the numbers and the receipts. For people who read code.',
   },
   plain: {
-    name: 'Quest Merchant',
-    short: 'Plain mode',
-    tagline: 'Skip the jargon. What does he do, and why should I care?',
+    name: 'The story',
+    short: 'Story',
+    kicker: 'Quest Merchant',
+    tagline: 'No jargon. What I do, and why it matters to you.',
   },
 } as const;
 
