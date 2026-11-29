@@ -82,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="dark" data-role="dev" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <link rel="ard" href="/.well-known/ard.json" type="application/json" />
       </head>
       <body className="grain">
         <TerminalProvider>
