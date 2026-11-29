@@ -85,7 +85,7 @@ export default function ContactForm({ idPrefix = '' }: { idPrefix?: string }) {
   };
 
   const input =
-    'w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none sm:text-sm';
+    'field w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none sm:text-sm';
 
   return (
     <div ref={root}>
@@ -114,7 +114,7 @@ export default function ContactForm({ idPrefix = '' }: { idPrefix?: string }) {
             </p>
 
             <fieldset>
-              <legend className="mb-3 text-sm font-medium">What’s this about?</legend>
+              <legend className="field-label mb-3 text-sm font-medium">What’s this about?</legend>
               <div className="flex flex-wrap gap-2" role="radiogroup" aria-describedby={errors.purpose ? `e-${idPrefix}purpose` : undefined}>
                 {PURPOSES.map((p, i) => (
                   <label key={p} className="cursor-pointer">
@@ -127,7 +127,7 @@ export default function ContactForm({ idPrefix = '' }: { idPrefix?: string }) {
                       onChange={() => set('purpose', p)}
                       className="peer sr-only"
                     />
-                    <span className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:text-accent-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-accent">
+                    <span className="pill inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-muted transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:text-accent-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-accent">
                       {p}
                     </span>
                   </label>
@@ -184,7 +184,7 @@ export default function ContactForm({ idPrefix = '' }: { idPrefix?: string }) {
 function FieldWrap({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={`f-${id}`} className="mb-2 flex items-baseline justify-between text-sm font-medium">
+      <label htmlFor={`f-${id}`} className="field-label mb-2 flex items-baseline justify-between text-sm font-medium">
         {label}
         {optional && <span className="text-xs font-normal text-muted">optional</span>}
       </label>

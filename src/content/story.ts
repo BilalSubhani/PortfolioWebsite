@@ -186,11 +186,12 @@ export const epilogue = {
 export const storyTools = projects.filter((p) => p.category === 'Open source');
 
 // Short chapter labels for the nav in Story mode (ids resolve through `anchor` or `id`).
+// `mark` is the chapter's real number, so the Contents menu never misnumbers a chapter.
 export const storyNav = [
-  { id: 'about', label: 'Beginnings' },
-  { id: 'lab', label: 'The crash' },
-  { id: 'skills', label: 'The voice' },
-  { id: 'story-team', label: 'The team' },
-  { id: 'work', label: 'The tools' },
-  { id: 'contact', label: 'Say hello' },
+  { id: 'about', label: 'Beginnings', mark: 'I' },
+  { id: 'lab', label: 'The crash', mark: 'III' },
+  { id: 'skills', label: 'The voice', mark: 'IV' },
+  { id: 'story-team', label: 'The team', mark: 'V' },
+  { id: 'work', label: 'The tools', mark: 'VI' },
+  { id: 'contact', label: 'Say hello', mark: '—' },
 ];

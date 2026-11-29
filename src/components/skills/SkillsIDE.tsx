@@ -166,7 +166,7 @@ export default function SkillsIDE() {
           <h3 data-detail className="mt-2 text-2xl font-semibold">
             {skill.name}
           </h3>
-          <span data-detail className={cn('mt-3 inline-flex rounded-full border px-2.5 py-1 font-mono text-[11px]', EVIDENCE_STYLE[evidence])}>
+          <span data-detail className={cn('pill mt-3 inline-flex rounded-full border px-2.5 py-1 font-mono text-[11px]', EVIDENCE_STYLE[evidence])}>
             {evidence}
           </span>
           <p data-detail className="mt-4 text-sm leading-relaxed text-muted sm:text-base">

@@ -48,7 +48,7 @@ export default function FloatingActions() {
   );
 
   const cls =
-    'relative grid h-12 w-12 place-items-center rounded-full border border-line bg-surface text-fg shadow-lg shadow-black/20 transition-colors hover:border-accent hover:text-accent';
+    'pill relative grid h-12 w-12 place-items-center rounded-full border border-line bg-surface text-fg shadow-lg shadow-black/20 transition-colors hover:border-accent hover:text-accent';
 
   return (
     <>

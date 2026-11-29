@@ -172,8 +172,8 @@ export default function Cursor() {
 
   return (
     <div ref={root} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[9999]" style={{ visibility: 'hidden' }}>
-      <div ref={ring} className="absolute top-0 left-0 h-8 w-8 rounded-full border-[1.5px] border-accent" />
-      <div ref={dot} className="absolute top-0 left-0 h-1.5 w-1.5 rounded-full bg-accent" />
+      <div ref={ring} className="cursor-ring absolute top-0 left-0 h-8 w-8 rounded-full border-[1.5px] border-accent" />
+      <div ref={dot} className="cursor-dot absolute top-0 left-0 h-1.5 w-1.5 rounded-full bg-accent" />
     </div>
   );
 }

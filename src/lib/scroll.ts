@@ -11,7 +11,7 @@ export const setLenis = (l: Lenis | null) => {
 // Height reserved for the fixed nav. Every programmatic scroll lands below it. The System's
 // status bar is slim; the Story's floating nav needs more room. Keep in step with the
 // sections' scroll-margin-top in globals.css.
-export const navOffset = () => (document.documentElement.dataset.role === 'plain' ? 88 : 56);
+export const navOffset = () => (document.documentElement.dataset.role === 'plain' ? 72 : 56);
 
 // Where an element sits in the page, ignoring CSS transforms. Scroll-driven effects move
 // sections around with transforms, so getBoundingClientRect() would give a stale target.

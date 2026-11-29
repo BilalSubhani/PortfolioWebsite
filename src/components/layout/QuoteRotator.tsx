@@ -1,10 +1,22 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { cn } from '@/lib/cn';
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from '@/lib/gsap';
 
 // Cycles through curated quotes with a GSAP cross-fade while the footer is on screen.
-export default function QuoteRotator({ quotes }: { quotes: { text: string; author: string }[] }) {
+// Styling comes from the caller: each site mode sets quotes in its own type.
+export default function QuoteRotator({
+  quotes,
+  className,
+  textClassName,
+  authorClassName,
+}: {
+  quotes: { text: string; author: string }[];
+  className?: string;
+  textClassName?: string;
+  authorClassName?: string;
+}) {
   const [i, setI] = useState(0);
   const ref = useRef<HTMLQuoteElement>(null);
 
@@ -42,10 +54,10 @@ export default function QuoteRotator({ quotes }: { quotes: { text: string; autho
 
   const q = quotes[i];
   return (
-    <figure className="min-h-[9rem] max-w-4xl sm:min-h-[8rem]">
+    <figure className={className}>
       <blockquote ref={ref}>
-        <p className="font-display text-[clamp(1.5rem,3.5vw,2.5rem)] leading-tight font-medium text-balance">“{q.text}”</p>
-        <figcaption className="mt-4 font-mono text-xs text-muted">— {q.author}</figcaption>
+        <p className={textClassName}>“{q.text}”</p>
+        <figcaption className={cn(authorClassName)}>— {q.author}</figcaption>
       </blockquote>
     </figure>
   );

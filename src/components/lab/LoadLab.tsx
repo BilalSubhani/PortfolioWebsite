@@ -364,8 +364,8 @@ export default function LoadLab() {
     <div ref={root} className="card overflow-hidden">
       {/* Controls */}
       <div className="flex flex-col gap-4 border-b border-line p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
-        <div role="radiogroup" aria-label="Architecture" className="relative grid w-full grid-cols-2 rounded-full border border-line p-1 text-xs sm:w-auto sm:text-sm">
-          <span ref={thumb} aria-hidden="true" className="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-accent" />
+        <div role="radiogroup" aria-label="Architecture" className="pill relative grid w-full grid-cols-2 rounded-full border border-line p-1 text-xs sm:w-auto sm:text-sm">
+          <span ref={thumb} aria-hidden="true" className="pill absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-accent" />
           {(['direct', 'queue'] as const).map((m) => (
             <button
               key={m}
@@ -373,7 +373,7 @@ export default function LoadLab() {
               role="radio"
               aria-checked={mode === m}
               onClick={() => setMode(m)}
-              className={cn('relative z-10 rounded-full px-3 py-2 font-medium whitespace-nowrap transition-colors sm:px-4', mode === m ? 'text-accent-fg' : 'text-muted hover:text-fg')}
+              className={cn('pill relative z-10 rounded-full px-3 py-2 font-medium whitespace-nowrap transition-colors sm:px-4', mode === m ? 'text-accent-fg' : 'text-muted hover:text-fg')}
             >
               {m === 'direct' ? <Lens dev="Straight to the server" plain="No waiting line" /> : <Lens dev="Queue in front" plain="Add a waiting line" />}
             </button>
@@ -405,7 +405,7 @@ export default function LoadLab() {
               <LuZap className="h-4 w-4" /> Send a burst
             </button>
           </Magnetic>
-          <button type="button" onClick={reset} className="grid h-11 w-11 place-items-center rounded-full border border-line text-muted hover:border-accent hover:text-accent" aria-label="Reset the simulation">
+          <button type="button" onClick={reset} className="pill grid h-11 w-11 place-items-center rounded-full border border-line text-muted hover:border-accent hover:text-accent" aria-label="Reset the simulation">
             <LuRotateCcw className="h-4 w-4" />
           </button>
         </div>
@@ -421,7 +421,7 @@ export default function LoadLab() {
           <Lens dev="Queue (RabbitMQ)" plain="Waiting line" />
         </span>
         <span className="pointer-events-none absolute top-3 right-3 font-mono text-[10px] tracking-[0.14em] text-muted uppercase sm:text-[11px]">Server</span>
-        <span className={cn('absolute bottom-3 left-1/2 max-w-[90%] -translate-x-1/2 truncate rounded-full border px-3 py-1 text-xs font-medium', status.cls)} role="status">
+        <span className={cn('pill absolute bottom-3 left-1/2 max-w-[90%] -translate-x-1/2 truncate rounded-full border px-3 py-1 text-xs font-medium', status.cls)} role="status">
           {status.text}
         </span>
       </div>
@@ -440,7 +440,7 @@ export default function LoadLab() {
             <dt className="text-xs text-muted">
               <Lens dev={k} plain={kp} />
             </dt>
-            <dd className={cn('font-display text-2xl font-semibold tabular-nums', c)}>{v.toLocaleString('en-US')}</dd>
+            <dd className={cn('font-mono text-2xl tabular-nums', c)}>{v.toLocaleString('en-US')}</dd>
           </div>
         ))}
       </dl>

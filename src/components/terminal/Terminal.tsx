@@ -325,7 +325,7 @@ export default function Terminal({
               inputRef.current?.focus({ preventScroll: true });
             }}
             className={cn(
-              'rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent',
+              'pill rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent',
               i > 3 && 'max-sm:hidden',
             )}
           >

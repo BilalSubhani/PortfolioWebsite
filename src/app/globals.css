@@ -305,14 +305,11 @@ html[data-role='plain'] ::selection {
   }
 }
 html[data-role='plain'] section[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 4.5rem;
 }
 
 /* ---------- The System: a tool, not a brochure ---------- */
-/* Square corners: rounded cards are the brochure look. */
-.mode-dev :is(.card, .rounded-2xl, .rounded-xl, .rounded-lg) {
-  border-radius: 3px;
-}
+
 /* Blueprint grid behind the whole System */
 .mode-dev {
   background-image:
@@ -337,4 +334,75 @@ html[data-role='plain'] section[id] {
 }
 html.reduce-motion .sys-led {
   animation: none;
+}
+
+/* ================= Mode styling for shared components =================
+   Shared pieces (buttons, form, terminal, cursor, floating buttons) carry neutral hook
+   classes (.pill, .field, .field-label, .cursor-ring); each mode dresses them here. */
+
+/* ---- The System: square, monospace, precise ---- */
+html:not([data-role='plain']) :is(.card, .rounded-2xl, .rounded-xl, .rounded-lg, .pill, .btn, .btn-primary, .btn-ghost) {
+  border-radius: 3px !important;
+}
+html:not([data-role='plain']) :is(.btn, .btn-primary, .btn-ghost) {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+html:not([data-role='plain']) .field-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+html:not([data-role='plain']) .field {
+  font-family: var(--font-mono);
+}
+/* No paper grain on a screen: the blueprint grid is the System's texture. */
+html:not([data-role='plain']) .grain::after {
+  display: none;
+}
+/* The cursor becomes a block caret and a square reticle. */
+html:not([data-role='plain']) .cursor-ring {
+  border-radius: 2px;
+}
+html:not([data-role='plain']) .cursor-dot {
+  border-radius: 0;
+  width: 0.4rem;
+  height: 0.7rem;
+}
+
+/* ---- The Story: paper, ink and a fountain-pen form ---- */
+html[data-role='plain'] [data-form-card] {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+html[data-role='plain'] .field-label {
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--muted);
+}
+html[data-role='plain'] .field {
+  background: transparent;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+html[data-role='plain'] textarea.field {
+  border-width: 1px;
+  padding: 0.75rem 0.9rem;
+}
+html[data-role='plain'] :is(.btn, .btn-primary, .btn-ghost) {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+html:not([data-role='plain']) [data-form-card] .pill {
+  font-family: var(--font-mono);
+  font-size: 13px;
 }

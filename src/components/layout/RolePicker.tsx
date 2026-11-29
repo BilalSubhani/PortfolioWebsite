@@ -247,7 +247,7 @@ export default function RolePicker() {
               <span className="mt-2 block font-serif text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.02] font-normal tracking-[-0.02em]">
                 Tell me the story
               </span>
-              <span className="mt-3 block max-w-sm text-sm leading-relaxed text-[#6b5f50]">{ROLES.plain.tagline}</span>
+              <span className="mt-3 block max-w-sm font-serif text-base leading-relaxed text-[#6b5f50]">{ROLES.plain.tagline}</span>
               <span className="pick-cta mt-6 inline-flex items-center gap-2 font-serif text-base text-[#221c15] italic">
                 Begin <LuArrowRight className="h-4 w-4" />
               </span>
