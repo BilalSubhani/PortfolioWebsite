@@ -5,7 +5,6 @@ import { LuRotateCcw, LuZap } from 'react-icons/lu';
 import { unlock } from '@/lib/achievements';
 import { cn } from '@/lib/cn';
 import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap';
-import Lens from '../ui/Lens';
 import Magnetic from '../ui/Magnetic';
 
 type Mode = 'direct' | 'queue';
@@ -375,7 +374,7 @@ export default function LoadLab() {
               onClick={() => setMode(m)}
               className={cn('pill relative z-10 rounded-full px-3 py-2 font-medium whitespace-nowrap transition-colors sm:px-4', mode === m ? 'text-accent-fg' : 'text-muted hover:text-fg')}
             >
-              {m === 'direct' ? <Lens dev="Straight to the server" plain="No waiting line" /> : <Lens dev="Queue in front" plain="Add a waiting line" />}
+              {m === 'direct' ? 'Straight to the server' : 'Queue in front'}
             </button>
           ))}
         </div>
@@ -383,7 +382,7 @@ export default function LoadLab() {
         <div className="flex flex-wrap items-center justify-end gap-3 sm:gap-4">
           <label className="flex min-w-0 basis-full items-center gap-3 text-xs text-muted sm:basis-auto sm:text-sm">
             <span className="whitespace-nowrap">
-              <Lens dev="Traffic" plain="Visitors" />
+              Traffic
             </span>
             <input
               type="range"
@@ -397,7 +396,7 @@ export default function LoadLab() {
             />
             <span className="w-14 font-mono text-fg tabular-nums">
               {rate}
-              <Lens dev=" req/s" plain="/s" />
+              {' req/s'}
             </span>
           </label>
           <Magnetic strength={0.25}>
@@ -415,10 +414,10 @@ export default function LoadLab() {
       <div className="relative">
         <canvas ref={canvasRef} className="block h-[260px] w-full sm:h-[320px] lg:h-[360px]" aria-hidden="true" />
         <span className="pointer-events-none absolute top-3 left-3 font-mono text-[10px] tracking-[0.14em] text-muted uppercase sm:text-[11px]">
-          <Lens dev="Clients" plain="Visitors" />
+          Clients
         </span>
         <span data-lab-queue-label className="pointer-events-none invisible absolute top-3 left-[47%] -translate-x-1/2 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap text-accent uppercase sm:text-[11px]">
-          <Lens dev="Queue (RabbitMQ)" plain="Waiting line" />
+          Queue (RabbitMQ)
         </span>
         <span className="pointer-events-none absolute top-3 right-3 font-mono text-[10px] tracking-[0.14em] text-muted uppercase sm:text-[11px]">Server</span>
         <span className={cn('pill absolute bottom-3 left-1/2 max-w-[90%] -translate-x-1/2 truncate rounded-full border px-3 py-1 text-xs font-medium', status.cls)} role="status">
@@ -435,10 +434,10 @@ export default function LoadLab() {
             ['Dropped', 'Turned away', stats.dropped, stats.dropped ? 'text-err' : 'text-fg'],
             ['Queued', 'Waiting', stats.queued, 'text-accent'],
           ] as const
-        ).map(([k, kp, v, c]) => (
+        ).map(([k, , v, c]) => (
           <div key={k} className="flex flex-col-reverse bg-surface px-4 py-3 sm:px-5">
             <dt className="text-xs text-muted">
-              <Lens dev={k} plain={kp} />
+              {k}
             </dt>
             <dd className={cn('font-mono text-2xl tabular-nums', c)}>{v.toLocaleString('en-US')}</dd>
           </div>

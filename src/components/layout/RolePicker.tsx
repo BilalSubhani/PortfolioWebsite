@@ -72,7 +72,9 @@ export default function RolePicker() {
       gsap.set([d, ...q('[data-side]'), ...q('[data-side-content]')], { clearProps: 'all' });
       d.showModal();
       d.focus(); // not the first button: that would frame a whole half before anyone has chosen
-      if (prefersReducedMotion()) return;
+      // A first visit's picker is already painted from the server HTML (see globals.css), so
+      // it shows before JavaScript loads; replaying the intro over it would only flash.
+      if (prefersReducedMotion() || firstVisit) return;
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       if (!firstVisit) tl.fromTo(d, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 });
       tl.fromTo(q('[data-side="dev"]'), { xPercent: -6, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.8 }, 0)
@@ -157,7 +159,6 @@ export default function RolePicker() {
           type="button"
           data-side="dev"
           onClick={() => choose('dev')}
-          aria-label={`${ROLES.dev.name}: ${ROLES.dev.tagline}`}
           className="pick-side relative flex min-h-0 flex-1 basis-0 flex-col overflow-hidden bg-[#0e0d0b] text-left text-[#e8e0d2]"
         >
           <span data-side-content className="flex h-full flex-col justify-between gap-6 p-6 pt-16 sm:p-10 lg:p-14">
@@ -205,7 +206,6 @@ export default function RolePicker() {
           type="button"
           data-side="plain"
           onClick={() => choose('plain')}
-          aria-label={`${ROLES.plain.name}: ${ROLES.plain.tagline}`}
           className="pick-side relative flex min-h-0 flex-1 basis-0 flex-col overflow-hidden bg-[#efe7d8] text-left text-[#221c15]"
         >
           <span data-side-content className="flex h-full flex-col justify-between gap-6 p-6 max-md:pb-14 sm:p-10 sm:max-md:pb-14 md:pt-16 lg:p-14">
@@ -267,7 +267,7 @@ export default function RolePicker() {
             type="button"
             data-chrome
             onClick={close}
-            className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-[11px] whitespace-nowrap text-white/80 underline decoration-dotted underline-offset-4 mix-blend-difference hover:text-white"
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 border border-[#e8e0d2]/25 bg-[#0e0d0b] px-4 py-2.5 font-mono text-[11px] whitespace-nowrap text-[#e8e0d2] transition-colors hover:border-[#c18b60] hover:text-[#c18b60]"
           >
             just let me in · switch any time from the menu
           </button>

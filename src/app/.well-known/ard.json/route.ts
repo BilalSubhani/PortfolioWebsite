@@ -12,7 +12,7 @@ export function GET() {
     specVersion: '0.91',
     entries: [
       {
-        identifier: `urn:air:${publisher}:profile/llms`,
+        identifier: `urn:air:${publisher}:profile:llms`,
         displayName: `${profile.name}: profile for AI assistants`,
         type: 'text/markdown',
         url: `${SITE_URL}/llms.txt`,
@@ -25,7 +25,7 @@ export function GET() {
         ],
       },
       {
-        identifier: `urn:air:${publisher}:profile/resume`,
+        identifier: `urn:air:${publisher}:profile:resume`,
         displayName: `${profile.name}: resume`,
         type: 'application/pdf',
         url: `${SITE_URL}${profile.resumeUrl}`,

@@ -152,11 +152,6 @@ html.needs-role .grain::after {
   }
 }
 
-/* Role lens: both copies are in the HTML; show the one for the visitor's chosen role */
-html[data-role='plain'] .lens-dev,
-html:not([data-role='plain']) .lens-plain {
-  display: none !important;
-}
 
 
 /* GSAP reveal targets start hidden only when JS is running and motion is allowed */
@@ -405,4 +400,12 @@ html[data-role='plain'] :is(.btn, .btn-primary, .btn-ghost) {
 html:not([data-role='plain']) [data-form-card] .pill {
   font-family: var(--font-mono);
   font-size: 13px;
+}
+
+/* First visit: the picker is painted straight from the server HTML, before JavaScript
+   (which then upgrades it to a modal). It's the first screen, so it shouldn't wait. */
+html.needs-role dialog.picker-dialog:not([open]) {
+  display: block;
+  position: fixed;
+  z-index: 90;
 }

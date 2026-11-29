@@ -122,39 +122,48 @@ export function Repos() {
         </Link>
       }
     >
-      <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
-        {projects.map((p, i) => {
-          const ext = p.links.npm ?? p.links.github;
-          // An odd one out spans the row, so the grid never ends on an empty cell.
-          const spans = projects.length % 2 === 1 && i === projects.length - 1;
-          return (
-            <li key={p.slug} className={`flex flex-col bg-bg p-5 transition-colors hover:bg-surface sm:p-6 ${spans ? 'sm:col-span-2' : ''}`} data-perch>
-              <p className="flex items-center justify-between gap-4 font-mono text-[11px] text-muted">
-                <span>~/{p.category === 'Open source' ? 'oss' : 'web'}/{p.slug}</span>
-                <span className={p.status === 'Live' ? 'text-ok' : ''}>{p.status.toLowerCase()}</span>
-              </p>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight">
-                <Link href={`/projects/${p.slug}`} className="hover:text-accent">
-                  {p.title}
-                </Link>
-              </h3>
-              <p className="mt-2 flex-1 leading-relaxed text-muted">{p.summary}</p>
-              <p className="mt-4 font-mono text-[11px] text-muted">{p.stack.join(' · ')}</p>
-              <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs">
-                <Link href={`/projects/${p.slug}`} className="inline-flex items-center gap-1 text-fg hover:text-accent">
-                  README <LuArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                {ext && (
-                  <a href={ext} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-accent">
-                    {p.links.npm ? 'npm' : 'github'} <LuArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
-              </p>
-            </li>
-          );
-        })}
-      </ul>
+      <RepoGrid />
     </Panel>
+  );
+}
+
+// The projects as a grid of READMEs (homepage repos/ and the /projects page, where the
+// page title is the h1, so cards are h2s).
+export function RepoGrid({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
+  const Title = headingLevel;
+  return (
+    <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
+      {projects.map((p, i) => {
+        const ext = p.links.npm ?? p.links.github;
+        // An odd one out spans the row, so the grid never ends on an empty cell.
+        const spans = projects.length % 2 === 1 && i === projects.length - 1;
+        return (
+          <li key={p.slug} className={`flex flex-col bg-bg p-5 transition-colors hover:bg-surface sm:p-6 ${spans ? 'sm:col-span-2' : ''}`} data-perch>
+            <p className="flex items-center justify-between gap-4 font-mono text-[11px] text-muted">
+              <span>~/{p.category === 'Open source' ? 'oss' : 'web'}/{p.slug}</span>
+              <span className={p.status === 'Live' ? 'text-ok' : ''}>{p.status.toLowerCase()}</span>
+            </p>
+            <Title className="mt-4 text-xl font-semibold tracking-tight">
+              <Link href={`/projects/${p.slug}`} className="hover:text-accent">
+                {p.title}
+              </Link>
+            </Title>
+            <p className="mt-2 flex-1 leading-relaxed text-muted">{p.summary}</p>
+            <p className="mt-4 font-mono text-[11px] text-muted">{p.stack.join(' · ')}</p>
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs">
+              <Link href={`/projects/${p.slug}`} className="inline-flex items-center gap-1 text-fg hover:text-accent">
+                README <LuArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              {ext && (
+                <a href={ext} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-accent">
+                  {p.links.npm ? 'npm' : 'github'} <LuArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -256,9 +265,9 @@ export function ManPage() {
 }
 
 // ---------- [6] contact.sh ----------
-export function ContactPanel() {
+export function ContactPanel({ page = false }: { page?: boolean }) {
   return (
-    <Panel id="contact" title="Open a ticket." intro="Hiring, freelance work or a collaboration: pick what it’s about and send it, or reach me directly.">
+    <Panel id="contact" as={page ? 'h1' : 'h2'} path={page ? '~/contact.sh' : undefined} title="Open a ticket." intro="Hiring, freelance work or a collaboration: pick what it’s about and send it, or reach me directly.">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
           <ul className="border-t border-line font-mono text-[13px]">

@@ -1,13 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FaGithub, FaNpm } from 'react-icons/fa6';
-import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuGlobe } from 'react-icons/lu';
+import { LuArrowLeft, LuArrowRight, LuArrowUpRight } from 'react-icons/lu';
 import JsonLd from '@/components/ui/JsonLd';
-import Lens from '@/components/ui/Lens';
-import SplitHeading from '@/components/ui/SplitHeading';
 import { profile } from '@/content/profile';
-import { getProject, projects } from '@/content/projects';
+import { getProject, type Project, projects } from '@/content/projects';
 import { projectJsonLd } from '@/lib/seo';
 
 // Every case study is pre-rendered at build time (SSG); unknown slugs 404.
@@ -29,29 +26,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const linksFor = (p: Project) =>
+  [
+    p.links.npm && { href: p.links.npm, label: 'npm' },
+    p.links.github && { href: p.links.github, label: 'github' },
+    p.links.live && { href: p.links.live, label: 'live site' },
+  ].filter(Boolean) as { href: string; label: string }[];
+
+// One page, two voices: the System reads it as a repository README, the Story as a
+// short article. CSS shows the one for the visitor's mode.
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) notFound();
-  const idx = projects.indexOf(p);
-  const next = projects[(idx + 1) % projects.length];
-  const cs = p.caseStudy;
-
-  const links = [
-    p.links.npm && { href: p.links.npm, label: 'View on npm', icon: <FaNpm className="h-5 w-5" /> },
-    p.links.github && { href: p.links.github, label: 'Source on GitHub', icon: <FaGithub className="h-4 w-4" /> },
-    p.links.live && { href: p.links.live, label: 'Visit site', icon: <LuGlobe className="h-4 w-4" /> },
-  ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode }[];
-
+  const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
-    <article className="pt-32 sm:pt-40">
+    <>
       <JsonLd data={projectJsonLd(p)} />
-      <div className="container-x">
-        <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted" data-reveal="fade">
-          <ol className="flex flex-wrap items-center gap-2">
+      <SystemReadme p={p} next={next} />
+      <StoryArticle p={p} next={next} />
+    </>
+  );
+}
+
+function SystemReadme({ p, next }: { p: Project; next: Project }) {
+  const cs = p.caseStudy;
+  const h2 = 'mt-12 font-mono text-sm font-medium text-fg';
+  return (
+    <article className="mode-dev pt-11" aria-labelledby="readme-title">
+      <div className="container-x border-t border-line py-16 sm:py-20">
+        <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted">
+          <ol className="flex flex-wrap items-center gap-1">
             <li>
               <Link href="/" className="hover:text-accent">
-                home
+                ~
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -61,80 +69,70 @@ export default async function ProjectPage({ params }: Props) {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-fg">
-              {p.slug}
+            <li className="text-fg">{p.slug}</li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-accent">
+              README.md
             </li>
           </ol>
         </nav>
 
-        <header className="mt-10 grid gap-10 border-b border-line pb-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
-          <div>
-            <div className="flex flex-wrap gap-2" data-reveal="fade">
-              <span className="chip">{p.category}</span>
-              <span className="chip border-ok/40 text-ok">{p.status}</span>
-            </div>
-            <SplitHeading as="h1" immediate text={p.title} className="mt-6 text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.98] font-semibold break-words" />
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted" data-reveal>
-              <Lens dev={p.summary} plain={p.summaryPlain} />
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end" data-reveal>
-            {links.map((l, i) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? 'btn-primary' : 'btn-ghost'}>
-                {l.icon} {l.label} <LuArrowUpRight className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
-        </header>
+        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
+          <div className="min-w-0 max-w-3xl">
+            <p className="font-mono text-xs text-muted"># README.md</p>
+            <h1 id="readme-title" className="mt-3 text-[clamp(2.4rem,6vw,4.25rem)] leading-[1] font-semibold tracking-[-0.03em] break-words">
+              {p.title}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-muted">{p.summary}</p>
 
-        <div className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-20">
-          <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start" data-reveal="left">
-            <div>
-              <p className="eyebrow mb-3">Stack</p>
-              <ul className="flex flex-wrap gap-2">
-                {p.stack.map((t) => (
-                  <li key={t} className="chip">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="eyebrow mb-3">My role</p>
-              <p className="text-sm leading-relaxed text-muted">{cs.role}</p>
-            </div>
+            <h2 className={h2}>## problem</h2>
+            <p className="mt-3 leading-relaxed text-muted sm:text-[17px]">{cs.problem}</p>
+            <h2 className={h2}>## approach</h2>
+            <p className="mt-3 leading-relaxed text-muted sm:text-[17px]">{cs.approach}</p>
+            <h2 className={h2}>## features</h2>
+            <ul className="mt-3 space-y-2 font-mono text-[13px]">
+              {cs.features.map((f) => (
+                <li key={f}>
+                  <span className="text-accent">-</span> {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <aside className="self-start border border-line bg-surface/70 font-mono text-[13px] lg:sticky lg:top-20">
+            <dl>
+              {(
+                [
+                  ['status', p.status.toLowerCase()],
+                  ['type', p.category.toLowerCase()],
+                  ['stack', p.stack.join(' · ')],
+                  ['role', cs.role],
+                ] as const
+              ).map(([k, v]) => (
+                <div key={k} className="border-b border-line/60 px-4 py-3 last:border-b-0">
+                  <dt className="text-muted">{k}</dt>
+                  <dd className="mt-1 leading-relaxed text-fg">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="border-t border-line px-4 py-3">
+              {linksFor(p).map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1 text-fg hover:text-accent">
+                    {l.label} <LuArrowUpRight className="h-3.5 w-3.5 text-muted" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </aside>
-
-          <div className="space-y-14">
-            <Block n="01" title="The problem">
-              <p>{cs.problem}</p>
-            </Block>
-            <Block n="02" title="The approach">
-              <p>{cs.approach}</p>
-            </Block>
-            <Block n="03" title="What it does">
-              <ul className="space-y-3">
-                {cs.features.map((f) => (
-                  <li key={f} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </Block>
-          </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-line py-12 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/projects" className="btn-ghost w-fit">
-            <LuArrowLeft className="h-4 w-4" /> All projects
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 font-mono text-sm">
+          <Link href="/projects" className="inline-flex items-center gap-2 text-muted hover:text-accent">
+            <LuArrowLeft className="h-4 w-4" /> cd ..
           </Link>
-          <Link href={`/projects/${next.slug}`} className="group flex items-center gap-4 text-right sm:justify-end">
-            <span>
-              <span className="block font-mono text-xs text-muted">Next project</span>
-              <span className="block font-display text-xl font-semibold group-hover:text-accent sm:text-2xl">{next.title}</span>
-            </span>
-            <LuArrowRight className="h-5 w-5 text-accent transition-transform group-hover:translate-x-1" />
+          <Link href={`/projects/${next.slug}`} className="inline-flex items-center gap-2 text-fg hover:text-accent">
+            cd ../{next.slug} <LuArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
@@ -142,12 +140,53 @@ export default async function ProjectPage({ params }: Props) {
   );
 }
 
-function Block({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
+function StoryArticle({ p, next }: { p: Project; next: Project }) {
+  const cs = p.caseStudy;
+  const h2 = 'mt-14 font-serif text-[1.9rem] leading-tight font-normal tracking-[-0.02em]';
+  const prose = 'mt-4 font-serif text-[1.2rem] leading-[1.7] sm:text-[1.3rem]';
   return (
-    <section data-reveal>
-      <p className="font-mono text-xs text-accent">{n}</p>
-      <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">{title}</h2>
-      <div className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{children}</div>
-    </section>
+    <article className="mode-story pt-16" aria-labelledby="article-title">
+      <div className="container-x py-[10vh] sm:py-[12vh]">
+        <div className="mx-auto max-w-[40rem]">
+          <Link href="/projects" className="inline-flex items-center gap-2 font-serif text-base text-muted italic hover:text-accent">
+            <LuArrowLeft className="h-4 w-4" /> All the tools
+          </Link>
+          <p className="mt-12 font-serif text-base text-accent italic">{p.category === 'Open source' ? 'A free tool I made' : 'A website I made'}</p>
+          <h1 id="article-title" className="mt-3 font-serif text-[clamp(2.75rem,7vw,5rem)] leading-[1] font-normal tracking-[-0.035em] break-words">
+            {p.title}
+          </h1>
+          <p className="mt-6 font-serif text-[1.45rem] leading-snug text-muted italic">{p.summaryPlain}</p>
+
+          <h2 className={h2}>The problem</h2>
+          <p className={prose}>{cs.problem}</p>
+          <h2 className={h2}>How it works</h2>
+          <p className={prose}>{cs.approach}</p>
+          <h2 className={h2}>What it does</h2>
+          <ul className="mt-4 space-y-3 font-serif text-[1.2rem] leading-relaxed sm:text-[1.3rem]">
+            {cs.features.map((f) => (
+              <li key={f} className="flex gap-4">
+                <span aria-hidden="true" className="text-accent">
+                  —
+                </span>
+                {f}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 font-serif text-lg">
+            {linksFor(p).map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
+                {l.label === 'npm' ? 'See it on npm' : l.label === 'github' ? 'Read the source' : 'Visit the site'} <LuArrowUpRight className="h-4 w-4" />
+              </a>
+            ))}
+          </p>
+
+          <Link href={`/projects/${next.slug}`} className="group mt-16 block border-t border-line pt-8">
+            <span className="block font-serif text-sm text-muted italic">Next</span>
+            <span className="mt-1 block font-serif text-[2rem] leading-tight transition-colors group-hover:text-accent">{next.title}</span>
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 }

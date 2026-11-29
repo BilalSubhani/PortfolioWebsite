@@ -115,23 +115,7 @@ function Beat({ beat: b, dropCap }: { beat: StoryBeat; dropCap: boolean }) {
     case 'labLink':
       return <StoryLabLink text={b.text} />;
     case 'tools':
-      return (
-        <ul className="my-10 border-t border-line">
-          {storyTools.map((p) => (
-            <li key={p.slug} className="border-b border-line" data-reveal>
-              <Link href={`/projects/${p.slug}`} className="group grid gap-2 py-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
-                <span>
-                  <span className="block font-serif text-[1.6rem] leading-tight italic transition-colors group-hover:text-accent">{p.title}</span>
-                  <span className="mt-2 block font-serif text-[1.1rem] leading-relaxed text-muted">{p.summaryPlain}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-sans text-xs text-muted transition-colors group-hover:text-accent">
-                  Read more <LuArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      );
+      return <StoryToolList />;
   }
 }
 
@@ -165,18 +149,21 @@ function Epilogue() {
   );
 }
 
-function StoryContact() {
+// The Story's contact section; on /contact it's the page itself (h1), shown at once
+// rather than revealed on scroll (it's the first screen there).
+export function StoryContact({ page = false }: { page?: boolean }) {
+  const Heading = page ? 'h1' : 'h2';
   return (
     <section id="story-contact" data-anchor="contact" aria-labelledby="story-contact-title" className="py-[12vh] sm:py-[16vh]">
       <div className="container-x grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
         <div>
-          <h2 id="story-contact-title" className="font-serif text-[clamp(2.6rem,6vw,4.75rem)] leading-[0.98] font-normal tracking-[-0.035em]" data-reveal>
+          <Heading id="story-contact-title" className="font-serif text-[clamp(2.6rem,6vw,4.75rem)] leading-[0.98] font-normal tracking-[-0.035em]" data-reveal={page ? undefined : ''}>
             Say hello.
-          </h2>
-          <p className="mt-5 max-w-[26rem] font-serif text-[1.2rem] leading-relaxed text-muted" data-reveal>
+          </Heading>
+          <p className="mt-5 max-w-[26rem] font-serif text-[1.2rem] leading-relaxed text-muted" data-reveal={page ? undefined : ''}>
             Tell me what you’re working on, and where I could help.
           </p>
-          <ul className="mt-10 border-t border-line" data-reveal>
+          <ul className="mt-10 border-t border-line" data-reveal={page ? undefined : ''}>
             {socials.map((s) => (
               <li key={s.key} className="border-b border-line" data-perch>
                 <a
@@ -194,10 +181,31 @@ function StoryContact() {
             ))}
           </ul>
         </div>
-        <div data-reveal>
+        <div data-reveal={page ? undefined : ''}>
           <ContactForm idPrefix="story-" />
         </div>
       </div>
     </section>
+  );
+}
+
+// The tools as an editorial list (chapter six, and the /projects page in the Story).
+export function StoryToolList({ items = storyTools }: { items?: typeof storyTools }) {
+  return (
+    <ul className="my-10 border-t border-line">
+      {items.map((p) => (
+        <li key={p.slug} className="border-b border-line" data-reveal>
+          <Link href={`/projects/${p.slug}`} className="group grid gap-2 py-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
+            <span>
+              <span className="block font-serif text-[1.6rem] leading-tight italic transition-colors group-hover:text-accent">{p.title}</span>
+              <span className="mt-2 block font-serif text-[1.1rem] leading-relaxed text-muted">{p.summaryPlain}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-sans text-xs text-muted transition-colors group-hover:text-accent">
+              Read more <LuArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

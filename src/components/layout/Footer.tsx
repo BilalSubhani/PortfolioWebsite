@@ -41,28 +41,28 @@ function SystemFooter() {
             <p className="text-muted">
               <span className="text-accent">guest@bilal</span>:~$ ls ~/public
             </p>
-            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+            <ul className="mt-1 flex flex-wrap gap-x-5">
               {files.map((f) => (
                 <li key={f.label}>
-                  <a href={f.href} className="text-fg underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+                  <a href={f.href} className="inline-block py-2 text-fg underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
                     {f.label}
                   </a>
                 </li>
               ))}
               <li>
-                <Link href="/projects" className="text-fg underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+                <Link href="/projects" className="inline-block py-2 text-fg underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
                   projects/
                 </Link>
               </li>
             </ul>
           </div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 sm:justify-end sm:self-end">
+          <ul className="flex flex-wrap gap-x-5 sm:justify-end sm:self-end">
             {socials.map((s) => (
               <li key={s.key}>
                 <a
                   href={s.href}
                   {...(s.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
-                  className="text-muted hover:text-accent"
+                  className="inline-block py-2 text-muted hover:text-accent"
                 >
                   {s.label.toLowerCase()}
                 </a>

@@ -86,7 +86,7 @@ export default function SkillsIDE() {
           aria-pressed={i === skillIdx}
           className={cn(
             'rounded px-0.5 text-left transition-colors',
-            i === skillIdx ? 'bg-accent-soft text-accent ring-1 ring-accent/40' : 'text-[#b7c88f] hover:bg-accent-soft light:text-[#4f6b33]',
+            i === skillIdx ? 'bg-accent-soft text-fg ring-1 ring-accent/60' : 'text-[#b7c88f] hover:bg-accent-soft light:text-[#4f6b33]',
           )}
         >
           &quot;{s.name}&quot;
@@ -124,7 +124,7 @@ export default function SkillsIDE() {
             className="flex snap-x gap-1 overflow-x-auto overscroll-x-contain p-2 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pl-6 [&::-webkit-scrollbar]:hidden"
           >
             {skillFiles.map((f, i) => (
-              <li key={f.file} className="shrink-0 snap-start lg:min-w-0 lg:shrink">
+              <li key={f.file} role="presentation" className="shrink-0 snap-start lg:min-w-0 lg:shrink">
                 <button
                   type="button"
                   onClick={() => openFile(i)}
@@ -133,7 +133,7 @@ export default function SkillsIDE() {
                   data-tab={i}
                   className={cn(
                     'flex w-full min-w-0 items-center gap-2 rounded-lg px-3 py-2 font-mono text-xs whitespace-nowrap transition-colors lg:whitespace-normal',
-                    i === fileIdx ? 'bg-accent-soft text-accent' : 'text-muted hover:bg-surface-2 hover:text-fg',
+                    i === fileIdx ? 'bg-accent-soft text-fg' : 'text-muted hover:bg-surface-2 hover:text-fg',
                   )}
                 >
                   <LuFileJson className="h-3.5 w-3.5 shrink-0" />
@@ -149,7 +149,7 @@ export default function SkillsIDE() {
           <ol>
             {lines.map((l, i) => (
               <li key={`${fileIdx}-${i}`} data-code-line className="flex pr-4">
-                <span aria-hidden="true" className="w-10 shrink-0 pr-4 text-right text-muted/50 select-none sm:w-12">
+                <span aria-hidden="true" className="w-10 shrink-0 pr-4 text-right text-muted select-none sm:w-12">
                   {i + 1}
                 </span>
                 <span className="min-w-0 whitespace-pre-wrap text-muted [overflow-wrap:anywhere]">{l}</span>

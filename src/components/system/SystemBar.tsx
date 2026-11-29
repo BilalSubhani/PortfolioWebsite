@@ -91,11 +91,12 @@ export default function SystemBar() {
   return (
     <header className="dev-only fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/92 font-mono text-[12px] backdrop-blur-md">
       <div className="flex h-11 items-center gap-4 px-4 sm:px-5">
-        <Link href="/" className="flex min-w-0 shrink items-center whitespace-nowrap" aria-label={`${profile.name}, home`}>
+        <Link href="/" className="flex min-w-0 shrink items-center whitespace-nowrap">
           <span className="text-fg">bilal</span>
           <span className="text-accent">@</span>
           <span className="text-fg">lahore</span>
           <span className="truncate text-muted">:~/portfolio{path && path !== 'README.md' ? `/${path}` : ''}</span>
+          <span className="sr-only"> ({profile.name}, home)</span>
         </Link>
 
         <nav aria-label="Sections" className="mx-auto hidden lg:block">
@@ -123,14 +124,15 @@ export default function SystemBar() {
           <span className="hidden items-center gap-2 px-2 text-ok xl:flex" title={profile.availability}>
             <span className="sys-led" aria-hidden="true" /> remote
           </span>
-          <button type="button" onClick={openRolePicker} className={cn(btn, 'max-sm:hidden')} aria-label="Switch to the Story">
-            [story]
+          {/* Accessible names start with the visible text (screen-reader extras come after). */}
+          <button type="button" onClick={openRolePicker} className={cn(btn, 'max-sm:hidden')}>
+            [story]<span className="sr-only"> switch to the Story</span>
           </button>
-          <button type="button" onClick={() => setTheme('toggle')} className={cn(btn, 'max-sm:hidden')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
-            [{theme === 'dark' ? 'light' : 'dark'}]
+          <button type="button" onClick={() => setTheme('toggle')} className={cn(btn, 'max-sm:hidden')}>
+            [{theme === 'dark' ? 'light' : 'dark'}]<span className="sr-only"> theme</span>
           </button>
-          <button type="button" onClick={() => setOpen(true)} className={btn} aria-label="Open terminal">
-            [{isMac ? '⌘K' : 'ctrl k'}]
+          <button type="button" onClick={() => setOpen(true)} className={btn}>
+            [{isMac ? '⌘K' : 'ctrl k'}]<span className="sr-only"> open terminal</span>
           </button>
           <button type="button" onClick={() => setMenu((m) => !m)} className={cn(btn, 'lg:hidden')} aria-expanded={menu} aria-controls="sys-menu">
             [{menu ? 'close' : 'menu'}]
