@@ -23,16 +23,23 @@ export default function Cursor() {
     gsap.set([d, r], { xPercent: -50, yPercent: -50 });
     gsap.set(el, { autoAlpha: 0 });
 
-    const dx = gsap.quickTo(d, 'x', { duration: reduce ? 0 : 0.08, ease: 'power3.out' });
-    const dy = gsap.quickTo(d, 'y', { duration: reduce ? 0 : 0.08, ease: 'power3.out' });
-    const rx = gsap.quickTo(r, 'x', { duration: reduce ? 0 : 0.45, ease: 'power3.out' });
-    const ry = gsap.quickTo(r, 'y', { duration: reduce ? 0 : 0.45, ease: 'power3.out' });
+    // The followers. The steal/return tweens use `overwrite: true` on the same elements,
+    // which kills these quickTo tweens, so they're rebuilt whenever the cursor comes back.
+    type Quick = ReturnType<typeof gsap.quickTo>;
+    let dx: Quick, dy: Quick, rx: Quick, ry: Quick;
+    const makeFollowers = () => {
+      dx = gsap.quickTo(d, 'x', { duration: reduce ? 0 : 0.08, ease: 'power3.out' });
+      dy = gsap.quickTo(d, 'y', { duration: reduce ? 0 : 0.08, ease: 'power3.out' });
+      rx = gsap.quickTo(r, 'x', { duration: reduce ? 0 : 0.45, ease: 'power3.out' });
+      ry = gsap.quickTo(r, 'y', { duration: reduce ? 0 : 0.45, ease: 'power3.out' });
+    };
+    makeFollowers();
 
     type Mode = 'default' | 'link' | 'text' | 'hidden';
     let mode: Mode = 'default';
     let visible = false;
-    const setMode = (m: Mode) => {
-      if (m === mode) return;
+    const setMode = (m: Mode, force = false) => {
+      if (m === mode && !force) return;
       mode = m;
       const dur = reduce ? 0 : 0.3;
       if (m === 'link') {
@@ -58,18 +65,37 @@ export default function Cursor() {
     // The buddy can steal the cursor (ransom: one meme) and give it back.
     let stolen = false;
     const last = { x: 0, y: 0 };
+    let release: gsap.core.Tween | null = null;
     const onSteal = (e: Event) => {
       const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
       stolen = true;
+      release?.kill();
+      release = null;
       gsap.to([d, r], { x, y, duration: reduce ? 0 : 0.35, ease: 'power2.in', overwrite: true });
-      gsap.to(el, { autoAlpha: 0, duration: 0.2, delay: reduce ? 0 : 0.3 });
+      gsap.to(el, { autoAlpha: 0, duration: 0.2, delay: reduce ? 0 : 0.3, overwrite: true });
     };
     const onReturn = (e: Event) => {
       const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
-      gsap.set([d, r], { x, y });
-      gsap.to(el, { autoAlpha: 1, duration: 0.2 });
-      gsap.to([d, r], { x: last.x, y: last.y, duration: reduce ? 0 : 0.6, ease: 'power3.out', overwrite: true, onComplete: () => void (stolen = false) });
+      const dur = reduce ? 0 : 0.6;
+      gsap.set([d, r], { x, y, overwrite: true });
+      // overwrite: a still-pending fade-out from the steal must not hide the returned cursor.
+      gsap.to(el, { autoAlpha: 1, duration: 0.2, overwrite: true });
+      gsap.to([d, r], { x: last.x, y: last.y, duration: dur, ease: 'power3.out', overwrite: true });
       visible = true;
+      // Hand control back on a timer of its own, not the fly-back tween's onComplete: if that
+      // tween gets killed, the cursor would stay "stolen" forever. Then rebuild the followers
+      // (killed by the overwrites above) and catch up with wherever the mouse is now.
+      release?.kill();
+      release = gsap.delayedCall(dur, () => {
+        release = null;
+        stolen = false;
+        makeFollowers();
+        dx(last.x);
+        dy(last.y);
+        rx(last.x);
+        ry(last.y);
+        setMode(mode, true); // scale tweens were killed mid-way too
+      });
     };
     window.addEventListener('cursor:steal', onSteal);
     window.addEventListener('cursor:return', onReturn);
@@ -135,6 +161,7 @@ export default function Cursor() {
       window.removeEventListener('cursor:return', onReturn);
       window.removeEventListener('cursor:held', onHeld);
       clearTimeout(pendingTimer);
+      release?.kill();
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up);

@@ -680,6 +680,8 @@ export default function Buddy() {
         } catch {
           /* ignore */
         }
+        // The cursor is waiting for this theft to resume; it won't, so give it back now.
+        window.dispatchEvent(new CustomEvent('cursor:return', { detail: center() }));
       }
       track(gsap.fromTo(w, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }));
 
