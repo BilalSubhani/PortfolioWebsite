@@ -5,7 +5,7 @@ import { LuCode, LuDatabase, LuMic, LuMonitor, LuServer, LuWrench } from 'react-
 import { skillFiles } from '@/content/skills';
 import { cn } from '@/lib/cn';
 import { gsap, isFinePointer, prefersReducedMotion, ScrollTrigger, useGSAP } from '@/lib/gsap';
-import { scrollToId } from '@/lib/scroll';
+import { scrollToEl, scrollToId } from '@/lib/scroll';
 import Lens from '../ui/Lens';
 
 const META: Record<string, { icon: typeof LuCode; dev: string; plain: string }> = {
@@ -109,7 +109,8 @@ export default function StackMap() {
 
   const open = (i: number) => {
     window.dispatchEvent(new CustomEvent('skills:open', { detail: i }));
-    scrollToId('skills');
+    // Land on the explorer that just opened (centred if it fits), not the section heading.
+    if (!scrollToEl(document.querySelector<HTMLElement>('[data-skills-ide]'), { align: 'fit' })) scrollToId('skills');
   };
 
   const tile = (i: number) => {

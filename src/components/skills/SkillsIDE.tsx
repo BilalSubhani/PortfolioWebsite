@@ -130,7 +130,7 @@ export default function SkillsIDE() {
   ];
 
   return (
-    <div ref={root} data-glow className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/20" data-reveal="scale">
+    <div ref={root} data-skills-ide data-glow className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/20" data-reveal="scale">
       {/* Window chrome */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-2/60 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
