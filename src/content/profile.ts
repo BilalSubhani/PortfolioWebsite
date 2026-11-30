@@ -33,7 +33,7 @@ export const profile = {
   // Portrait for the Story mode. Drop the file in /public and fill this in, e.g.
   // { src: '/bilal.jpg', alt: 'Bilal Subhani in Lahore', width: 1200, height: 1500 }.
   // Until then the Story shows a monogram in its place.
-  photo: null as { src: string; alt: string; width: number; height: number } | null,
+  photo: { src: '/bilal.jpg', alt: 'Bilal Subhani smiling, with snow-capped mountains behind him', width: 960, height: 1280 } as { src: string; alt: string; width: number; height: number } | null,
 };
 
 export type SocialKey = 'github' | 'linkedin' | 'upwork' | 'whatsapp' | 'email';
