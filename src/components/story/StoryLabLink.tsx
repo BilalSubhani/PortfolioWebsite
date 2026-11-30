@@ -3,16 +3,18 @@
 import { LuArrowRight } from 'react-icons/lu';
 import { scrollToId } from '@/lib/scroll';
 import { switchRole } from '../layout/RolePicker';
+import { leaveStoryFrom } from '../layout/ReturnToStory';
 
 // Hands the reader over to the System side, straight to the Load Lab. The mode switch
 // already lands on the lab (this chapter is anchored to it); the scroll squares it up.
 export default function StoryLabLink({ text }: { text: string }) {
   return (
-    <aside className="my-12 border-l-2 border-accent pl-6">
+    <aside id="story-lab-link" className="my-12 scroll-mt-24 border-l-2 border-accent pl-6">
       <p className="font-serif text-[1.15rem] leading-relaxed text-muted italic">{text}</p>
       <button
         type="button"
         onClick={() => {
+          leaveStoryFrom('story-lab-link'); // so a "Back to the story" bar can bring them right back here
           switchRole('dev');
           setTimeout(() => scrollToId('lab'), 750);
         }}

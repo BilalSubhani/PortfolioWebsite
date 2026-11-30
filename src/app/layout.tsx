@@ -4,6 +4,7 @@ import Buddy from '@/components/buddy/Buddy';
 import FloatingActions from '@/components/layout/FloatingActions';
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
+import ReturnToStory from '@/components/layout/ReturnToStory';
 import RolePicker from '@/components/layout/RolePicker';
 import Cursor from '@/components/providers/Cursor';
 import Demolition from '@/components/providers/Demolition';
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <FloatingActions />
           <TerminalDialog />
           <RolePicker />
+          <ReturnToStory />
           <Buddy />
         </TerminalProvider>
       </body>
