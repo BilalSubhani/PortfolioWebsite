@@ -219,17 +219,11 @@ export default function Terminal({
 
   return (
     <div
-      data-glow
       className={cn('flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface font-mono shadow-2xl shadow-black/20', className)}
     >
       {/* Title bar */}
       <div className="flex items-center gap-3 border-b border-line bg-surface-2/60 px-4 py-3">
-        <div className="flex shrink-0 gap-1.5" aria-hidden="true">
-          <span className="h-3 w-3 rounded-full bg-[#d98b7a]" />
-          <span className="h-3 w-3 rounded-full bg-[#d6b46a]" />
-          <span className="h-3 w-3 rounded-full bg-[#9cb380]" />
-        </div>
-        <p className="min-w-0 truncate text-xs text-muted">bilal@portfolio — zsh</p>
+        <p className="min-w-0 truncate text-xs text-muted">guest@bilal — portfolio shell</p>
       </div>
 
       {/* Output */}
@@ -331,7 +325,7 @@ export default function Terminal({
               inputRef.current?.focus({ preventScroll: true });
             }}
             className={cn(
-              'rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent',
+              'pill rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent',
               i > 3 && 'max-sm:hidden',
             )}
           >

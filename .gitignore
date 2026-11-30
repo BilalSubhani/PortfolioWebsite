@@ -34,3 +34,6 @@ Thumbs.db
 /.next/
 /out/
 next-env.d.ts
+
+# Browser automation screenshots
+.playwright-mcp/

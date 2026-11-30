@@ -1,67 +1,112 @@
 import Link from 'next/link';
 import { quotes } from '@/content/misc';
-import { navItems, profile, socials } from '@/content/profile';
-import SocialIcon from '../ui/SocialIcon';
+import { profile, socials } from '@/content/profile';
 import QuoteRotator from './QuoteRotator';
 
+const year = new Date().getFullYear();
+const github = socials.find((s) => s.key === 'github')!;
+
+// Each mode signs off in its own voice: the System logs out of a shell (with a fortune),
+// the Story closes like a book (with a colophon).
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="container-x py-16 sm:py-20">
-        <QuoteRotator quotes={quotes} />
+    <>
+      <SystemFooter />
+      <StoryFooter />
+    </>
+  );
+}
 
-        <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+function SystemFooter() {
+  const files = [
+    { label: 'llms.txt', href: '/llms.txt' },
+    { label: 'ard.json', href: '/.well-known/ard.json' },
+    { label: 'sitemap.xml', href: '/sitemap.xml' },
+    { label: 'resume.pdf', href: profile.resumeUrl },
+  ];
+  return (
+    <footer className="dev-only border-t border-line font-mono text-[13px]">
+      <div className="container-x py-14 sm:py-16">
+        <p className="text-muted">
+          <span className="text-accent">guest@bilal</span>:~$ fortune
+        </p>
+        <QuoteRotator
+          quotes={quotes}
+          className="mt-3 min-h-[5.5rem] max-w-3xl sm:min-h-[4.5rem]"
+          textClassName="font-mono text-[15px] leading-relaxed text-fg sm:text-base"
+          authorClassName="mt-2 font-mono text-xs text-muted"
+        />
+        <div className="mt-10 grid gap-8 sm:grid-cols-[minmax(0,1fr)_auto]">
           <div>
-            <p className="font-display text-2xl font-semibold">
-              {profile.name}
-              <span className="text-accent">.</span>
+            <p className="text-muted">
+              <span className="text-accent">guest@bilal</span>:~$ ls ~/public
             </p>
-            <p className="mt-2 max-w-sm text-sm text-muted">{profile.tagline} Explore the work. Understand the thinking. Start a conversation.</p>
-          </div>
-          <nav aria-label="Footer">
-            <p className="eyebrow mb-4">Navigate</p>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-1">
-              {navItems.map((n) => (
-                <li key={n.id}>
-                  <Link href={`/#${n.id}`} className="text-muted transition-colors hover:text-accent">
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/projects" className="text-muted transition-colors hover:text-accent">
-                  All projects
-                </Link>
-              </li>
-            </ul>
-          </nav>
-          <div>
-            <p className="eyebrow mb-4">Connect</p>
-            <ul className="flex flex-wrap gap-2">
-              {socials.map((s) => (
-                <li key={s.key}>
-                  <a
-                    href={s.href}
-                    {...(s.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
-                    aria-label={s.label}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <SocialIcon name={s.key} className="h-4 w-4" />
+            <ul className="mt-1 flex flex-wrap gap-x-5">
+              {files.map((f) => (
+                <li key={f.label}>
+                  <a href={f.href} className="inline-block py-2 text-fg underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+                    {f.label}
                   </a>
                 </li>
               ))}
+              <li>
+                <Link href="/projects" className="inline-block py-2 text-fg underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+                  projects/
+                </Link>
+              </li>
             </ul>
           </div>
+          <ul className="flex flex-wrap gap-x-5 sm:justify-end sm:self-end">
+            {socials.map((s) => (
+              <li key={s.key}>
+                <a
+                  href={s.href}
+                  {...(s.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+                  className="inline-block py-2 text-muted hover:text-accent"
+                >
+                  {s.label.toLowerCase()}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <div className="mt-14 flex flex-col-reverse items-start justify-between gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} {profile.name}. Built with Next.js & GSAP.
-          </p>
-          <a href="/llms.txt" className="text-muted transition-colors hover:text-accent">
-            llms.txt
+        <p className="mt-10 border-t border-line pt-5 text-xs text-muted">
+          <span className="text-accent">guest@bilal</span>:~$ exit · logout · © {year} {profile.name.toLowerCase()} · next.js, gsap, lenis ·{' '}
+          <a href={`${github.href}/PortfolioWebsite`} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+            source
           </a>
-        </div>
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+function StoryFooter() {
+  return (
+    <footer className="story-only border-t border-line font-serif">
+      <div className="container-x py-20 text-center sm:py-24">
+        <p className="text-sm tracking-[0.3em] text-muted uppercase">Fin</p>
+        <QuoteRotator
+          quotes={quotes}
+          className="mx-auto mt-10 min-h-[8rem] max-w-3xl"
+          textClassName="text-[clamp(1.4rem,3vw,2.1rem)] leading-snug italic text-balance"
+          authorClassName="mt-4 text-sm text-muted"
+        />
+        <p className="mx-auto mt-14 max-w-md text-base leading-relaxed text-muted">
+          Set in Newsreader and IBM Plex. Written and built in {profile.location.split(',')[0]} by {profile.name}.
+        </p>
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base">
+          <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
+            Résumé
+          </a>
+          <a href={`mailto:${profile.email}`} className="hover:text-accent">
+            Email
+          </a>
+          <Link href="/projects" className="hover:text-accent">
+            All projects
+          </Link>
+        </p>
+        <p className="mt-10 font-sans text-xs text-muted">© {year}</p>
       </div>
     </footer>
   );

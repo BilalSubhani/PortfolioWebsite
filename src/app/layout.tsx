@@ -1,25 +1,26 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google';
 import Buddy from '@/components/buddy/Buddy';
 import FloatingActions from '@/components/layout/FloatingActions';
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
-import Preloader from '@/components/layout/Preloader';
+import ReturnToStory from '@/components/layout/ReturnToStory';
 import RolePicker from '@/components/layout/RolePicker';
 import Cursor from '@/components/providers/Cursor';
 import Demolition from '@/components/providers/Demolition';
 import DevtoolsWatch from '@/components/providers/DevtoolsWatch';
-import GlowController from '@/components/providers/GlowController';
 import RevealController from '@/components/providers/RevealController';
 import SmoothScroll from '@/components/providers/SmoothScroll';
+import SystemBar from '@/components/system/SystemBar';
 import { TerminalProvider } from '@/components/terminal/TerminalContext';
 import TerminalDialog from '@/components/terminal/TerminalDialog';
 import { profile, SITE_URL } from '@/content/profile';
 import './globals.css';
 
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk', display: 'swap' });
-const sans = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
+// The System speaks IBM Plex (sans for reading, mono for structure); the Story, Newsreader.
+const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-sans', display: 'swap' });
+const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-newsreader', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap' });
 
 const title = `${profile.name} — Full-Stack Software Engineer & Team Lead`;
 const description =
@@ -73,31 +74,31 @@ export const viewport: Viewport = {
 };
 
 // Runs before paint: applies the saved theme (dark by default), flags JS/reduced-motion,
-// and opts into the preloader on the first visit of a session. Safety timer removes the
-// preloader if the app bundle fails to load.
-const boot = `(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');d.dataset.theme=t==='light'?'light':'dark';var ro=localStorage.getItem('bs-role');d.dataset.role=ro==='plain'?'plain':'dev';if(!ro&&!/bot|crawl|spider|slurp|lighthouse|headlesschrome/i.test(navigator.userAgent)){d.classList.add('needs-role');setTimeout(function(){if(!document.querySelector('dialog[open]'))d.classList.remove('needs-role')},10000)}d.classList.add('js');if(t==='light'){var m=document.querySelector('meta[name="theme-color"]');m&&m.setAttribute('content','#f4efe6')}var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(r)d.classList.add('reduce-motion');if(!r&&!sessionStorage.getItem('bs-preloaded')){d.classList.add('preload');setTimeout(function(){d.classList.remove('preload')},6000)}}catch(e){}})();`;
+// and honours ?mode=story|system links (shared links skip the picker).
+const boot = `(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');d.dataset.theme=t==='light'?'light':'dark';var q=new URLSearchParams(location.search).get('mode'),qm=q==='story'||q==='plain'?'plain':q==='system'||q==='dev'?'dev':null;if(qm)localStorage.setItem('bs-role',qm);var ro=localStorage.getItem('bs-role');d.dataset.role=ro==='plain'?'plain':'dev';if(!ro&&!/bot|crawl|spider|slurp|lighthouse|headlesschrome/i.test(navigator.userAgent)){d.classList.add('needs-role');setTimeout(function(){if(!document.querySelector('dialog[open]'))d.classList.remove('needs-role')},10000)}d.classList.add('js');if(t==='light'){var m=document.querySelector('meta[name="theme-color"]');m&&m.setAttribute('content','#f4efe6')}var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(r)d.classList.add('reduce-motion');}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" data-role="dev" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="dark" data-role="dev" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <link rel="ard" href="/.well-known/ard.json" type="application/json" />
       </head>
       <body className="grain">
         <TerminalProvider>
-          <Preloader />
           <SmoothScroll />
           <RevealController />
-          <GlowController />
           <Cursor />
           <DevtoolsWatch />
           <Demolition />
           <Navbar />
+          <SystemBar />
           <main id="main">{children}</main>
           <Footer />
           <FloatingActions />
           <TerminalDialog />
           <RolePicker />
+          <ReturnToStory />
           <Buddy />
         </TerminalProvider>
       </body>

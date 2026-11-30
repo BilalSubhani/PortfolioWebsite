@@ -13,7 +13,7 @@ const NAV = 96; // keep clear of the fixed nav
 const IDLE_STEAL_MS = 5000; // mouse still this long → the buddy steals it
 const STEAL_COOLDOWN_MS = 120000;
 const RANSOM_KEY = 'bs-ransom'; // a stolen cursor survives a refresh
-const PERCH_SELECTOR = '#main [data-glow], #main .card, #main [data-perch], #main h2, #main h3';
+const PERCH_SELECTOR = '#main .card, #main [data-perch], #main h2, #main h3';
 
 const pickRandom = <T,>(arr: readonly T[]) => arr[Math.floor(Math.random() * arr.length)];
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
@@ -680,6 +680,8 @@ export default function Buddy() {
         } catch {
           /* ignore */
         }
+        // The cursor is waiting for this theft to resume; it won't, so give it back now.
+        window.dispatchEvent(new CustomEvent('cursor:return', { detail: center() }));
       }
       track(gsap.fromTo(w, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }));
 

@@ -30,17 +30,11 @@ export const profile = {
     detail: 'Specialisation in Computer Engineering',
   },
   english: 'IELTS overall band 8.0 (2024)',
+  // Portrait for the Story mode. Drop the file in /public and fill this in, e.g.
+  // { src: '/bilal.jpg', alt: 'Bilal Subhani in Lahore', width: 1200, height: 1500 }.
+  // Until then the Story shows a monogram in its place.
+  photo: { src: '/bilal.jpg', alt: 'Bilal Subhani at Lake Saif ul Malook, snow-covered mountains behind him', width: 936, height: 1170 } as { src: string; alt: string; width: number; height: number } | null,
 };
-
-export const stats = [
-  { value: 250, suffix: '', label: 'concurrent AI calls on one server', labelPlain: 'AI phone calls at once, on one server' },
-  { value: 16000, suffix: '', label: 'req/s ticket bursts handled', labelPlain: 'support requests a second, without crashing' },
-  { value: 500, suffix: '+', label: 'people on platforms I own', labelPlain: 'people use software I look after' },
-  { value: 4, suffix: '+', label: 'npm packages published', labelPlain: 'free tools published for developers' },
-];
-
-// The plain-English hero's "in plain words" highlights.
-export const plainHighlights = ['I build software that keeps working when it gets busy', 'I lead a team of 6 developers', 'I make AI useful and affordable'];
 
 export type SocialKey = 'github' | 'linkedin' | 'upwork' | 'whatsapp' | 'email';
 

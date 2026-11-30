@@ -48,7 +48,7 @@ export default function FloatingActions() {
   );
 
   const cls =
-    'relative grid h-12 w-12 place-items-center rounded-full border border-line bg-surface text-fg shadow-lg shadow-black/20 transition-colors hover:border-accent hover:text-accent';
+    'pill relative grid h-12 w-12 place-items-center rounded-full border border-line bg-surface text-fg shadow-lg shadow-black/20 transition-colors hover:border-accent hover:text-accent';
 
   return (
     <>
@@ -56,8 +56,9 @@ export default function FloatingActions() {
         <button
           type="button"
           data-disc
+          // Trophies and the terminal belong to the System; the Story keeps only back-to-top.
           onClick={() => setPanel((p) => !p)}
-          className={cls}
+          className={`dev-only ${cls}`}
           aria-label={`Discoveries: ${got.length} of ${ACHIEVEMENTS.length} found`}
           aria-expanded={panel}
         >
@@ -69,7 +70,7 @@ export default function FloatingActions() {
         <button type="button" onClick={() => scrollToId('top')} className={cls} aria-label="Back to top">
           <LuArrowUp className="h-5 w-5" />
         </button>
-        <button type="button" onClick={() => setOpen(true)} className={`${cls} border-accent! bg-accent! text-accent-fg!`} aria-label="Open terminal">
+        <button type="button" onClick={() => setOpen(true)} className={`dev-only ${cls} border-accent! bg-accent! text-accent-fg!`} aria-label="Open terminal">
           <LuTerminal className="h-5 w-5" />
         </button>
       </div>

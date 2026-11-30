@@ -14,9 +14,10 @@
   --color-line: var(--line);
   --color-ok: var(--ok);
   --color-err: var(--err);
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --breakpoint-xs: 26rem;
   --breakpoint-3xl: 112rem;
 }
@@ -82,7 +83,7 @@
     border-radius: 6px;
   }
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 3.5rem; /* System status bar; the Story overrides below */
   }
   h1,
   h2,
@@ -151,102 +152,11 @@ html.needs-role .grain::after {
   }
 }
 
-/* Role lens: both copies are in the HTML; show the one for the visitor's chosen role */
-html[data-role='plain'] .lens-dev,
-html:not([data-role='plain']) .lens-plain {
-  display: none !important;
-}
 
-/* Developer view: a faint blueprint grid behind every section */
-html[data-role='dev'] [data-merge-stack] > section:not(#home) {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-/* Plain view: no terminal section (the floating launcher stays for the curious) */
-html[data-role='plain'] #terminal {
-  display: none;
-}
-
-/* Scroll-driven border beam (21st.dev-style). GlowController animates --glow-angle and --glow. */
-@property --glow-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-[data-glow] {
-  position: relative;
-  --glow: 0;
-}
-[data-glow]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  background: conic-gradient(
-    from var(--glow-angle),
-    transparent 0deg,
-    var(--accent) 50deg,
-    color-mix(in oklab, var(--accent) 40%, var(--fg)) 70deg,
-    transparent 120deg,
-    transparent 220deg,
-    color-mix(in oklab, var(--accent) 60%, transparent) 270deg,
-    transparent 320deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  opacity: calc(var(--glow) * 0.85);
-  transition: opacity 0.3s ease;
-}
-[data-glow]:hover::before {
-  opacity: 1;
-}
-
-/* Section "sheets" on the homepage (animated by MergeController) */
-[data-merge-stack] > section {
-  position: relative;
-  background-color: var(--bg);
-}
-[data-merge-stack] > section + section {
-  border-top: 1px solid var(--line);
-  border-top-left-radius: clamp(1.5rem, 4vw, 3rem);
-  border-top-right-radius: clamp(1.5rem, 4vw, 3rem);
-  box-shadow: 0 -30px 60px -30px var(--sheet-shadow);
-  margin-top: -1px;
-}
-[data-merge-shade] {
-  position: absolute;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  background: var(--bg);
-  opacity: 0;
-  border-radius: inherit;
-}
 
 /* GSAP reveal targets start hidden only when JS is running and motion is allowed */
 html.js:not(.reduce-motion) [data-reveal] {
   visibility: hidden;
-}
-
-/* Preloader is only shown when the inline head script opts in (first visit per session) */
-.preloader {
-  display: none;
-}
-html.preload .preloader {
-  display: flex;
-}
-html.preload body {
-  overflow: hidden;
 }
 
 /* Lenis */
@@ -276,4 +186,226 @@ html.lenis body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---------- Mode picker (two halves, each in its own mode's language) ---------- */
+.pick-side {
+  transition: flex-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pick-side [data-side-content] {
+  transition: opacity 0.5s ease;
+}
+.pick-side:focus-visible {
+  outline-offset: -10px;
+}
+@media (hover: hover) and (min-width: 768px) {
+  .pick-side:hover,
+  .pick-side:focus-visible {
+    flex-grow: 1.5;
+  }
+  .picker:has(.pick-side:hover) .pick-side:not(:hover) [data-side-content] {
+    opacity: 0.45;
+  }
+}
+.pick-cta {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pick-side:hover .pick-cta,
+.pick-side:focus-visible .pick-cta {
+  transform: translateX(6px);
+}
+.pick-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: #c18b60;
+  animation: pick-blink 1.05s steps(1) infinite;
+}
+@keyframes pick-blink {
+  50% {
+    opacity: 0;
+  }
+}
+html.reduce-motion .pick-side,
+html.reduce-motion .pick-cta {
+  transition: none;
+}
+html.reduce-motion .pick-caret {
+  animation: none;
+}
+
+/* Lock the page behind the full-screen picker */
+html:has(dialog.picker-dialog[open]) {
+  overflow: hidden;
+}
+
+/* ---------- Two sites, one page: each mode renders its own tree ---------- */
+html[data-role='plain'] .mode-dev,
+html[data-role='plain'] .dev-only,
+html:not([data-role='plain']) .mode-story,
+html:not([data-role='plain']) .story-only {
+  display: none !important;
+}
+
+/* ---------- The Story's palette: paper by day, ink by night ---------- */
+html[data-role='plain'] {
+  --bg: #14120f;
+  --surface: #1d1a16;
+  --surface-2: #25211c;
+  --fg: #ece3d3;
+  --muted: #a79a87;
+  --accent: #cf9466;
+  --accent-fg: #14120f;
+  --accent-soft: rgb(207 148 102 / 0.14);
+  --line: rgb(236 227 211 / 0.12);
+  --grain-opacity: 0.04;
+}
+html[data-role='plain'][data-theme='light'] {
+  --bg: #efe7d8;
+  --surface: #f6f0e4;
+  --surface-2: #e5dbca;
+  --fg: #221c15;
+  --muted: #6b5f50;
+  --accent: #8f5527;
+  --accent-fg: #f6f0e4;
+  --accent-soft: rgb(143 85 39 / 0.1);
+  --line: rgb(34 28 21 / 0.14);
+  --grain-opacity: 0.05;
+}
+/* The Story speaks in one voice: serif throughout, including the shared nav and form. */
+html[data-role='plain'] body,
+html[data-role='plain'] .font-display {
+  font-family: var(--font-serif);
+}
+html[data-role='plain'] ::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Story prologue: CSS-only entrance, so the first screen never waits on JavaScript */
+.story-in {
+  animation: story-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-in {
+    animation: none;
+  }
+}
+html[data-role='plain'] section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* ---------- The System: a tool, not a brochure ---------- */
+
+/* Blueprint grid behind the whole System */
+.mode-dev {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+.sys-led {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--ok) 60%, transparent);
+  animation: sys-pulse 2.4s ease-out infinite;
+}
+@keyframes sys-pulse {
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+html.reduce-motion .sys-led {
+  animation: none;
+}
+
+/* ================= Mode styling for shared components =================
+   Shared pieces (buttons, form, terminal, cursor, floating buttons) carry neutral hook
+   classes (.pill, .field, .field-label, .cursor-ring); each mode dresses them here. */
+
+/* ---- The System: square, monospace, precise ---- */
+html:not([data-role='plain']) :is(.card, .rounded-2xl, .rounded-xl, .rounded-lg, .pill, .btn, .btn-primary, .btn-ghost) {
+  border-radius: 3px !important;
+}
+html:not([data-role='plain']) :is(.btn, .btn-primary, .btn-ghost) {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+html:not([data-role='plain']) .field-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+html:not([data-role='plain']) .field {
+  font-family: var(--font-mono);
+}
+/* No paper grain on a screen: the blueprint grid is the System's texture. */
+html:not([data-role='plain']) .grain::after {
+  display: none;
+}
+/* The cursor becomes a block caret and a square reticle. */
+html:not([data-role='plain']) .cursor-ring {
+  border-radius: 2px;
+}
+html:not([data-role='plain']) .cursor-dot {
+  border-radius: 0;
+  width: 0.4rem;
+  height: 0.7rem;
+}
+
+/* ---- The Story: paper, ink and a fountain-pen form ---- */
+html[data-role='plain'] [data-form-card] {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+html[data-role='plain'] .field-label {
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--muted);
+}
+html[data-role='plain'] .field {
+  background: transparent;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+html[data-role='plain'] textarea.field {
+  border-width: 1px;
+  padding: 0.75rem 0.9rem;
+}
+html[data-role='plain'] :is(.btn, .btn-primary, .btn-ghost) {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+html:not([data-role='plain']) [data-form-card] .pill {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* First visit: the picker is painted straight from the server HTML, before JavaScript
+   (which then upgrades it to a modal). It's the first screen, so it shouldn't wait. */
+html.needs-role dialog.picker-dialog:not([open]) {
+  display: block;
+  position: fixed;
+  z-index: 90;
 }
