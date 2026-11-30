@@ -99,7 +99,7 @@ export default function Readme() {
 
   return (
     <section id="home" aria-labelledby="home-title" className="pt-24 pb-20 sm:pt-28 sm:pb-24">
-      <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
+      <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted">
             <span className="text-accent">[0]</span>
