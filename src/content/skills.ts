@@ -6,7 +6,7 @@ export const usageRefs = {
   'contact-centre': { label: 'Contact Centre platform', where: 'Clear Wave' },
   automation: { label: 'Automation Service', where: 'Clear Wave' },
   'tech-hype': { label: 'Pakistan Food Portal, Shopify & ERP work', where: 'Tech Hype' },
-  'live-tabs': { label: '@live-tabs/next', where: 'Open source' },
+  'live-tabs': { label: '@live-tabs', where: 'Open source' },
   verlux: { label: 'verlux', where: 'Open source' },
   envcanary: { label: 'envcanary', where: 'Open source' },
   'currency-icon-map': { label: 'currency-icon-map', where: 'Open source' },

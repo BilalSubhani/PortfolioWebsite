@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { LuArrowDown, LuArrowRight, LuArrowUpRight } from 'react-icons/lu';
 import { profile, socials } from '@/content/profile';
 import { type Chapter, chapters, epilogue, prologue, type StoryBeat, storyTools } from '@/content/story';
+import { formatDownloads, monthlyDownloads } from '@/lib/npm';
 import ContactForm from '../contact/ContactForm';
 import SocialIcon from '../ui/SocialIcon';
 import StoryLabLink from './StoryLabLink';
@@ -190,7 +191,8 @@ export function StoryContact({ page = false }: { page?: boolean }) {
 }
 
 // The tools as an editorial list (chapter six, and the /projects page in the Story).
-export function StoryToolList({ items = storyTools }: { items?: typeof storyTools }) {
+export async function StoryToolList({ items = storyTools }: { items?: typeof storyTools }) {
+  const downloads = await monthlyDownloads();
   return (
     <ul className="my-10 border-t border-line">
       {items.map((p) => (
@@ -199,6 +201,9 @@ export function StoryToolList({ items = storyTools }: { items?: typeof storyTool
             <span>
               <span className="block font-serif text-[1.6rem] leading-tight italic transition-colors group-hover:text-accent">{p.title}</span>
               <span className="mt-2 block font-serif text-[1.1rem] leading-relaxed text-muted">{p.summaryPlain}</span>
+              {downloads[p.slug] != null && (
+                <span className="mt-2 block font-sans text-xs text-muted">Downloaded {formatDownloads(downloads[p.slug]!)} times a month</span>
+              )}
             </span>
             <span className="inline-flex items-center gap-1.5 font-sans text-xs text-muted transition-colors group-hover:text-accent">
               Read more <LuArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />

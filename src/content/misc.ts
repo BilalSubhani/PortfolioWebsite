@@ -26,7 +26,7 @@ export const faq = [
   },
   {
     q: 'What has Bilal built?',
-    a: 'An AI voice agent platform running 250 concurrent calls, a contact centre platform used by 500+ people, a Go automation service, and 4+ open-source npm packages including @live-tabs/next and verlux.',
+    a: 'An AI voice agent platform running 250 concurrent calls, a contact centre platform used by 500+ people, a Go automation service, and seven open-source npm packages, including the @live-tabs family and verlux.',
   },
   {
     q: 'How can I contact Bilal Subhani?',

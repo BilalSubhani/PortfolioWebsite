@@ -11,7 +11,7 @@ export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: `Open-source npm packages and projects by ${profile.name}: @live-tabs/next, verlux, envcanary, currency-icon-map and this portfolio.`,
+  description: `Open-source npm packages and projects by ${profile.name}: the @live-tabs family, verlux, envcanary, currency-icon-map and this portfolio.`,
   alternates: { canonical: '/projects' },
   openGraph: { url: '/projects', title: `Projects · ${profile.name}` },
 };

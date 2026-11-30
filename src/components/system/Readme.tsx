@@ -15,7 +15,7 @@ function enableRepel(title: HTMLElement) {
   let base: { x: number; y: number }[] = [];
   let radius = 120;
   const measure = () => {
-    gsap.set(chars, { x: 0, y: 0, rotate: 0 });
+    gsap.set(chars, { x: 0, y: 0, rotation: 0 });
     const t = title.getBoundingClientRect();
     base = chars.map((c) => {
       const r = c.getBoundingClientRect();
@@ -27,7 +27,8 @@ function enableRepel(title: HTMLElement) {
   const setters = chars.map((c) => ({
     x: gsap.quickTo(c, 'x', { duration: 0.55, ease: 'power3.out' }),
     y: gsap.quickTo(c, 'y', { duration: 0.55, ease: 'power3.out' }),
-    r: gsap.quickTo(c, 'rotate', { duration: 0.7, ease: 'power3.out' }),
+    // 'rotation', not the 'rotate' alias: quickTo can only retarget GSAP's own property name.
+    r: gsap.quickTo(c, 'rotation', { duration: 0.7, ease: 'power3.out' }),
   }));
   const displaced = new Array(chars.length).fill(false);
   const maxPush = radius * 0.55;

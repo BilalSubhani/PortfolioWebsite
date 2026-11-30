@@ -6,6 +6,7 @@ import { profile, reasons, socials } from '@/content/profile';
 import { projects } from '@/content/projects';
 import { skillFiles } from '@/content/skills';
 import { issueLabels, shortHash } from '@/content/system';
+import { formatDownloads, monthlyDownloads } from '@/lib/npm';
 import ContactForm from '../contact/ContactForm';
 import SocialIcon from '../ui/SocialIcon';
 import { LazyLoadLab, LazySkillsIDE } from './Lazy';
@@ -129,12 +130,12 @@ export function Repos() {
 
 // The projects as a grid of READMEs (homepage repos/ and the /projects page, where the
 // page title is the h1, so cards are h2s).
-export function RepoGrid({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
+export async function RepoGrid({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
   const Title = headingLevel;
+  const downloads = await monthlyDownloads();
   return (
     <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
       {projects.map((p, i) => {
-        const ext = p.links.npm ?? p.links.github;
         // An odd one out spans the row, so the grid never ends on an empty cell.
         const spans = projects.length % 2 === 1 && i === projects.length - 1;
         return (
@@ -149,13 +150,25 @@ export function RepoGrid({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' }
               </Link>
             </Title>
             <p className="mt-2 flex-1 leading-relaxed text-muted">{p.summary}</p>
+            {p.packages && (
+              <ul className="mt-4 font-mono text-[11px] leading-relaxed text-muted" aria-label="Packages">
+                {p.packages.map((pkg) => (
+                  <li key={pkg.name}>
+                    <span className="text-fg">{pkg.name}</span> · {pkg.note}
+                  </li>
+                ))}
+              </ul>
+            )}
             <p className="mt-4 font-mono text-[11px] text-muted">{p.stack.join(' · ')}</p>
+            {downloads[p.slug] != null && (
+              <p className="mt-2 font-mono text-[11px] text-ok">↓ {formatDownloads(downloads[p.slug]!)} monthly downloads</p>
+            )}
             <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs">
               <Link href={`/projects/${p.slug}`} className="inline-flex items-center gap-1 text-fg hover:text-accent">
                 README <LuArrowRight className="h-3.5 w-3.5" />
               </Link>
-              {ext && (
-                <a href={ext} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-accent">
+              {(p.links.npm ?? p.links.github) && (
+                <a href={p.links.npm ?? p.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-accent">
                   {p.links.npm ? 'npm' : 'github'} <LuArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               )}

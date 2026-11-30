@@ -5,6 +5,7 @@ import { LuArrowLeft, LuArrowRight, LuArrowUpRight } from 'react-icons/lu';
 import JsonLd from '@/components/ui/JsonLd';
 import { profile } from '@/content/profile';
 import { getProject, type Project, projects } from '@/content/projects';
+import { formatDownloads, monthlyDownloads } from '@/lib/npm';
 import { projectJsonLd } from '@/lib/seo';
 
 // Every case study is pre-rendered at build time (SSG); unknown slugs 404.
@@ -40,16 +41,17 @@ export default async function ProjectPage({ params }: Props) {
   const p = getProject(slug);
   if (!p) notFound();
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  const downloads = (await monthlyDownloads())[p.slug] ?? null;
   return (
     <>
       <JsonLd data={projectJsonLd(p)} />
-      <SystemReadme p={p} next={next} />
-      <StoryArticle p={p} next={next} />
+      <SystemReadme p={p} next={next} downloads={downloads} />
+      <StoryArticle p={p} next={next} downloads={downloads} />
     </>
   );
 }
 
-function SystemReadme({ p, next }: { p: Project; next: Project }) {
+function SystemReadme({ p, next, downloads }: { p: Project; next: Project; downloads: number | null }) {
   const cs = p.caseStudy;
   const h2 = 'mt-12 font-mono text-sm font-medium text-fg';
   return (
@@ -97,6 +99,21 @@ function SystemReadme({ p, next }: { p: Project; next: Project }) {
                 </li>
               ))}
             </ul>
+            {p.packages && (
+              <>
+                <h2 className={h2}>## packages</h2>
+                <ul className="mt-3 space-y-2 font-mono text-[13px]">
+                  {p.packages.map((pkg) => (
+                    <li key={pkg.name}>
+                      <a href={pkg.npm} target="_blank" rel="noopener noreferrer" className="text-fg underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+                        {pkg.name}
+                      </a>{' '}
+                      <span className="text-muted">· {pkg.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
 
           <aside className="self-start border border-line bg-surface/70 font-mono text-[13px] lg:sticky lg:top-20">
@@ -104,10 +121,11 @@ function SystemReadme({ p, next }: { p: Project; next: Project }) {
               {(
                 [
                   ['status', p.status.toLowerCase()],
+                  ...(downloads != null ? [['downloads', `${formatDownloads(downloads)} monthly, on npm`]] : []),
                   ['type', p.category.toLowerCase()],
                   ['stack', p.stack.join(' · ')],
                   ['role', cs.role],
-                ] as const
+                ] as [string, string][]
               ).map(([k, v]) => (
                 <div key={k} className="border-b border-line/60 px-4 py-3 last:border-b-0">
                   <dt className="text-muted">{k}</dt>
@@ -140,7 +158,7 @@ function SystemReadme({ p, next }: { p: Project; next: Project }) {
   );
 }
 
-function StoryArticle({ p, next }: { p: Project; next: Project }) {
+function StoryArticle({ p, next, downloads }: { p: Project; next: Project; downloads: number | null }) {
   const cs = p.caseStudy;
   const h2 = 'mt-14 font-serif text-[1.9rem] leading-tight font-normal tracking-[-0.02em]';
   const prose = 'mt-4 font-serif text-[1.2rem] leading-[1.7] sm:text-[1.3rem]';
@@ -156,6 +174,7 @@ function StoryArticle({ p, next }: { p: Project; next: Project }) {
             {p.title}
           </h1>
           <p className="mt-6 font-serif text-[1.45rem] leading-snug text-muted italic">{p.summaryPlain}</p>
+          {downloads != null && <p className="mt-4 font-sans text-sm text-muted">Downloaded {formatDownloads(downloads)} times a month.</p>}
 
           <h2 className={h2}>The problem</h2>
           <p className={prose}>{cs.problem}</p>
@@ -172,6 +191,22 @@ function StoryArticle({ p, next }: { p: Project; next: Project }) {
               </li>
             ))}
           </ul>
+          {p.packages && (
+            <>
+              <h2 className={h2}>The pieces</h2>
+              <p className={prose}>It comes as {p.packages.length} packages that work together:</p>
+              <ul className="mt-4 space-y-3 font-serif text-[1.2rem] leading-relaxed sm:text-[1.3rem]">
+                {p.packages.map((pkg) => (
+                  <li key={pkg.name} className="flex flex-wrap gap-x-3">
+                    <a href={pkg.npm} target="_blank" rel="noopener noreferrer" className="italic text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
+                      {pkg.name}
+                    </a>
+                    <span className="text-muted">{pkg.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <p className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 font-serif text-lg">
             {linksFor(p).map((l) => (
