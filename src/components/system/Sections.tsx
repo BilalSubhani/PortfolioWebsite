@@ -10,7 +10,6 @@ import ContactForm from '../contact/ContactForm';
 import SocialIcon from '../ui/SocialIcon';
 import { LazyLoadLab, LazySkillsIDE } from './Lazy';
 import Panel from './Panel';
-import SystemPortrait from './SystemPortrait';
 
 // ---------- [1] whoami ----------
 const languages = skillFiles.find((f) => f.file === 'languages.json')?.skills.map((s) => s.name) ?? [];
@@ -28,30 +27,25 @@ const facts: [string, string][] = [
 export function Whoami() {
   return (
     <Panel id="about" title="Most of my work is making things hold up under real load.">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-        <div className="mx-auto w-full max-w-[22rem] lg:mx-0 lg:max-w-none" data-perch>
-          <SystemPortrait />
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="space-y-5 text-base leading-relaxed text-muted sm:text-[17px]">
+          <p>
+            I studied Electrical Engineering at FAST NUCES, specialising in computer engineering, then moved into software through the MERN stack.
+          </p>
+          <p>
+            At Tech Hype I went from intern to junior developer and helped launch the Pakistan Food Portal. At Clear Wave I now lead a team of six on a
+            contact centre platform used by 500+ people, and build the company’s AI voice agent from the telephony layer up.
+          </p>
+          <p>Along the way I’ve published open-source npm packages, trained 10+ junior developers and sat on 50+ technical interviews.</p>
         </div>
-        <div className="min-w-0">
-          <div className="space-y-5 text-base leading-relaxed text-muted sm:text-[17px]">
-            <p>
-              I studied Electrical Engineering at FAST NUCES, specialising in computer engineering, then moved into software through the MERN stack.
-            </p>
-            <p>
-              At Tech Hype I went from intern to junior developer and helped launch the Pakistan Food Portal. At Clear Wave I now lead a team of six on
-              a contact centre platform used by 500+ people, and build the company’s AI voice agent from the telephony layer up.
-            </p>
-            <p>Along the way I’ve published open-source npm packages, trained 10+ junior developers and sat on 50+ technical interviews.</p>
-          </div>
-          <dl className="mt-10 border border-line bg-surface/70 font-mono text-[13px]">
-            {facts.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-b border-line/60 px-4 py-2.5 last:border-b-0">
-                <dt className="text-muted">{k}</dt>
-                <dd className="text-fg">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <dl className="self-start border border-line bg-surface/70 font-mono text-[13px]" data-perch>
+          {facts.map(([k, v]) => (
+            <div key={k} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-b border-line/60 px-4 py-2.5 last:border-b-0">
+              <dt className="text-muted">{k}</dt>
+              <dd className="text-fg">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </Panel>
   );
